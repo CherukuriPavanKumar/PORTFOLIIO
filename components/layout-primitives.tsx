@@ -13,8 +13,8 @@ export function Crosshair() {
 export function DotPatternBanner() {
   return (
     <div className="border-x border-edge select-none screen-line-before screen-line-after before:-top-px after:-bottom-px">
-      <div className="overflow-hidden p-5">
-        <div className="h-full min-h-[70px] w-full bg-[radial-gradient(var(--pattern-foreground)_1px,transparent_0)] bg-size-[10px_10px] bg-center px-[5px] sm:min-h-[110px] [--pattern-foreground:color-mix(in_oklab,var(--color-zinc-400)_60%,transparent)] dark:[--pattern-foreground:color-mix(in_oklab,var(--color-zinc-600)_60%,transparent)]" />
+      <div className="overflow-hidden p-3.5">
+        <div className="h-full min-h-[56px] w-full bg-[radial-gradient(var(--pattern-foreground)_1px,transparent_0)] bg-size-[10px_10px] bg-center px-[5px] sm:min-h-[72px] [--pattern-foreground:color-mix(in_oklab,var(--color-zinc-400)_60%,transparent)] dark:[--pattern-foreground:color-mix(in_oklab,var(--color-zinc-600)_60%,transparent)]" />
       </div>
     </div>
   );
@@ -22,7 +22,7 @@ export function DotPatternBanner() {
 
 export function HatchSeparator() {
   return (
-    <div className="relative flex h-6 w-full border-x border-edge before:absolute before:left-[-100vw] before:-z-1 before:h-6 before:w-[200vw] before:bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] before:bg-size-[10px_10px] before:[--pattern-foreground:color-mix(in_oklab,var(--color-edge)_55%,transparent)]" />
+    <div className="relative flex h-5 w-full border-x border-edge before:absolute before:left-[-100vw] before:-z-1 before:h-5 before:w-[200vw] before:bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] before:bg-size-[10px_10px] before:[--pattern-foreground:color-mix(in_oklab,var(--color-edge)_55%,transparent)]" />
   );
 }
 
@@ -52,7 +52,7 @@ export function PanelHeader({
   return (
     <header
       data-slot="panel-header"
-      className={cn("screen-line-after px-4", className)}
+      className={cn("screen-line-after px-4 py-0.5", className)}
       {...props}
     />
   );
@@ -78,7 +78,7 @@ export function PanelBody({
   return (
     <div
       data-slot="panel-body"
-      className={cn("p-4", className)}
+      className={cn("px-4 py-3.5", className)}
       {...props}
     />
   );

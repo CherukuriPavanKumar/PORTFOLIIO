@@ -13,8 +13,8 @@ export function SiteFooter() {
           <Crosshair />
         </div>
 
-        <div className="flex items-center justify-between px-4">
-          <div className="mt-6 flex flex-col leading-none">
+        <div className="flex items-center justify-between px-4 py-1.5">
+          <div className="mt-2 flex flex-col gap-0.5 leading-none">
             <span className="font-mono text-[12px] text-muted-foreground">
               © 2026 JDhruv14
             </span>

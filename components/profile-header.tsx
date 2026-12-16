@@ -140,7 +140,7 @@ export function ProfileHeader({
         <Crosshair />
       </div>
 
-      <div className="w-[35%] shrink-0 p-2 sm:w-auto sm:shrink-0 sm:p-5">
+      <div className="w-[33%] shrink-0 p-2.5 sm:w-auto sm:shrink-0 sm:px-5 sm:py-3.5">
         <div className="aspect-square h-auto w-full rounded-[12px] border border-border p-[4px] transition duration-300 hover:brightness-90 sm:size-32">
           <div
             data-glitching={glitching ? "true" : "false"}
@@ -180,8 +180,8 @@ export function ProfileHeader({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col justify-center gap-1 pl-2 sm:pl-4">
-        <div className="flex items-center justify-between pr-2 sm:pr-4">
+      <div className="flex flex-1 flex-col justify-center gap-1 py-2.5 pr-3 pl-1 sm:py-3.5 sm:pr-5 sm:pl-2">
+        <div className="mb-1 flex items-center justify-between">
           <div
             className="relative"
             onMouseEnter={() => setPfpTooltip(true)}
@@ -254,7 +254,7 @@ export function ProfileHeader({
           </span>
         </div>
 
-        <div className="flex items-center gap-2 pt-2 pb-2">
+        <div className="flex items-center gap-2 pb-1">
           <h1 className="font-pixel text-xl leading-none font-black sm:text-3xl">
             {USER.displayName}
           </h1>

@@ -149,10 +149,10 @@ export function GitHubActivitySection({
           <PanelTitle>GitHub Activity</PanelTitle>
         </PanelHeader>
         <div
-          className="github-calendar w-full overflow-x-auto py-2"
+          className="github-calendar w-full overflow-x-auto"
           style={{ fontFamily: "var(--font-mono), monospace", fontWeight: 400 }}
         >
-          <div className="flex min-w-fit flex-col items-center gap-4 px-6 py-2">
+          <div className="flex min-w-fit flex-col items-center gap-2.5 px-4 py-3.5">
             <div className="flex w-full items-center justify-end">
               {wakatime && (
                 <span className="flex items-center gap-1.5 text-xs text-muted-foreground">

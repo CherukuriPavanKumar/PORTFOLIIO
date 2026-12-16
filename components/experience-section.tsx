@@ -32,7 +32,7 @@ function ExperienceRow({ item }: { item: ExperienceItem }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="screen-line-after space-y-4 py-4">
+    <div className="screen-line-after space-y-3 py-3">
       <div className="flex items-center gap-3">
         <div className="flex size-6 shrink-0 items-center justify-center select-none">
           <span className="flex size-2 rounded-full bg-zinc-300 dark:bg-zinc-600" />
@@ -134,7 +134,7 @@ function ExperienceRow({ item }: { item: ExperienceItem }) {
             </div>
           )}
 
-          <ul className="flex flex-wrap gap-1.5 pt-3 pl-9">
+          <ul className="flex flex-wrap gap-1.5 pt-2 pl-9">
             {item.skills.map((skill) => (
               <li key={skill} className="flex">
                 <span

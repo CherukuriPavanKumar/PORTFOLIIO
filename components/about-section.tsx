@@ -15,7 +15,7 @@ export function AboutSection() {
         <PanelHeader>
           <PanelTitle>About</PanelTitle>
         </PanelHeader>
-        <PanelBody className="space-y-4">
+        <PanelBody className="space-y-3">
           <div data-slot="prose" className="font-mono text-foreground">
             <ul>
               {ABOUT_PARAGRAPHS.map((paragraph, idx) => (

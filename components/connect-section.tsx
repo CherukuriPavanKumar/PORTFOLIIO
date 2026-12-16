@@ -101,7 +101,7 @@ export function ConnectSection() {
           <PanelTitle>Connect</PanelTitle>
         </PanelHeader>
         <PanelBody>
-          <div className="flex flex-wrap items-center gap-3 overflow-visible pb-1 sm:gap-4">
+          <div className="flex flex-wrap items-center gap-2.5 overflow-visible sm:gap-3">
             <HoverPreview
               content={
                 <div className="w-[300px] sm:w-[340px]">
