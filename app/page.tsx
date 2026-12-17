@@ -8,6 +8,8 @@ import { GitHubActivitySection } from "@/components/github-activity-section";
 import { ExperienceSection } from "@/components/experience-section";
 import { EducationSection } from "@/components/education-section";
 import { QuoteSection } from "@/components/quote-section";
+import About from "@/components/about";
+import Experience from "@/components/experience";
 
 export default function HomePage() {
   return (
@@ -20,14 +22,16 @@ export default function HomePage() {
         />
       </section>
       <ProfileHeader />
-      <AboutSection />
+      <About />
+      {/* <AboutSection /> */}
       <ConnectSection />
       <HatchSeparator />
-      <GitHubActivitySection />
-      <ExperienceSection />
-      <EducationSection />
+      <Experience />
+      {/* <ExperienceSection /> */}
+      {/* <EducationSection /> */}
       <HatchSeparator />
       <QuoteSection />
+      <GitHubActivitySection />
     </div>
   );
 }

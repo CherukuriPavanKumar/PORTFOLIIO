@@ -2,7 +2,7 @@ export const SITE_URL = "https://jdhruv.dev";
 
 export const USER = {
   displayName: "Pavan Kumar Cherukuri",
-  username: "JDhruv14",
+  username: "CherukuriPavanKumar",
   taglines: ["20 • Engineer", "Always Learning", "Trying to do better", "As restless as ever"],
   email: "pavankumarcherukuri01@gmail.com",
   github: "https://github.com/CherukuriPavanKumar",

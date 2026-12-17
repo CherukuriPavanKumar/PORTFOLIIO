@@ -1,31 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import {
+  ibmPlexMono,
+  inter,
+  karstar,
+  geistSans,
+  geistPixelGrid,
+} from "@/lib/fonts";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-
-const geistSans = localFont({
-  src: "./fonts/Geist_Variable.woff2",
-  variable: "--font-geist-sans",
-  display: "swap",
-});
-
-const geistPixelSquare = localFont({
-  src: "./fonts/GeistPixel_Square.woff2",
-  weight: "500",
-  variable: "--font-geist-pixel-square",
-  display: "swap",
-  adjustFontFallback: false,
-});
-
-const geistPixelGrid = localFont({
-  src: "./fonts/GeistPixel_Grid.woff2",
-  weight: "500",
-  variable: "--font-geist-pixel-grid",
-  display: "swap",
-  adjustFontFallback: false,
-});
 
 export const metadata: Metadata = {
   title: {
@@ -76,12 +60,12 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistPixelSquare.variable} ${geistPixelGrid.variable} dark`}
+      className={`${ibmPlexMono.variable} ${karstar.variable} ${inter.variable} ${geistSans.variable} ${geistPixelGrid.variable} dark`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body>
+      <body className="font-sans antialiased">
         <ThemeProvider>
           <SiteHeader />
           <main className="max-w-screen overflow-x-hidden px-2">
