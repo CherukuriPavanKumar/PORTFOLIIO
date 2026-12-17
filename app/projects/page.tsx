@@ -25,10 +25,10 @@ function GitHubIcon({ className }: { className?: string }) {
 
 export default function ProjectsPage() {
   return (
-    <div className="mx-auto min-h-svh border-x border-edge md:max-w-3xl">
+    <div className="mx-auto min-h-svh md:max-w-3xl">
       <PageTopHatch />
 
-      <div className="screen-line-after px-4 py-3">
+      <div className="px-4 py-3">
         <h1 className="font-pixel text-3xl font-semibold">Projects</h1>
       </div>
 
@@ -41,16 +41,11 @@ export default function ProjectsPage() {
 
       <div className="pt-0">
         <div className="relative">
-          <div className="pointer-events-none absolute top-0 right-0 bottom-0 left-0 -z-10 hidden grid-cols-2 gap-4 sm:grid">
-            <div className="border-r border-edge" />
-            <div className="border-l border-edge" />
-          </div>
-
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {PROJECTS.map((project) => (
               <div
                 key={project.id}
-                className="p-2 max-sm:screen-line-before max-sm:screen-line-after sm:nth-[2n+1]:screen-line-before sm:nth-[2n+1]:screen-line-after"
+                className="p-2"
               >
                 <SpotlightCard>
                   <img

@@ -12,27 +12,22 @@ import { QuoteSection } from "@/components/quote-section";
 export default function HomePage() {
   return (
     <div className="mx-auto md:max-w-3xl *:[[id]]:scroll-mt-22">
-      <section className="relative border-x border-edge screen-line-after">
+      <section className="relative">
         <BlackHoleHeroVisual />
         <div
           aria-hidden="true"
-          className="pointer-events-none relative z-10 h-px w-full bg-edge"
+          className="pointer-events-none relative z-10 h-px w-full bg-edge/60"
         />
       </section>
       <ProfileHeader />
-      <HatchSeparator />
       <AboutSection />
-      <HatchSeparator />
       <ConnectSection />
       <HatchSeparator />
       <GitHubActivitySection />
-      <HatchSeparator />
       <ExperienceSection />
-      <HatchSeparator />
       <EducationSection />
       <HatchSeparator />
       <QuoteSection />
-      <HatchSeparator />
     </div>
   );
 }

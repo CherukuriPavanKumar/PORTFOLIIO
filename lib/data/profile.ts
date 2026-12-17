@@ -1,14 +1,14 @@
 export const SITE_URL = "https://jdhruv.dev";
 
 export const USER = {
-  displayName: "Dhruv Jaradi",
+  displayName: "Pavan Kumar Cherukuri",
   username: "JDhruv14",
-  taglines: ["22 • Engineer", "Always Learning", "Trying to do better"],
-  email: "dj1432004@gmail.com",
-  github: "https://github.com/JDhruv14",
-  twitter: "https://x.com/dhruvtwt_",
-  linkedin: "https://www.linkedin.com/in/jdhruv14/",
-  medium: "https://medium.com/@dhruvjaradi",
+  taglines: ["20 • Engineer", "Always Learning", "Trying to do better", "As restless as ever"],
+  email: "pavankumarcherukuri01@gmail.com",
+  github: "https://github.com/CherukuriPavanKumar",
+  twitter: "https://x.com/PavanKu13960668",
+  linkedin: "https://www.linkedin.com/in/cherukuripavankumar369/",
+  medium: "",
   resume: "/resume.pdf",
   initialVisitorCount: 27044,
 };

@@ -4,7 +4,7 @@ import { QUOTE } from "@/lib/data/profile";
 export function QuoteSection() {
   return (
     <div>
-      <div className="relative flex flex-col items-center justify-center border-x border-edge px-6 py-8 text-center before:absolute before:top-0 before:left-[-100vw] before:h-px before:w-[200vw] before:bg-edge after:absolute after:bottom-0 after:left-[-100vw] after:h-px after:w-[200vw] after:bg-edge">
+      <div className="relative flex flex-col items-center justify-center px-6 py-8 text-center">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="24"

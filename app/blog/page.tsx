@@ -9,11 +9,11 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <div className="mx-auto border-x border-edge md:max-w-3xl">
+    <div className="mx-auto md:max-w-3xl">
       <PageTopHatch />
 
       <div className="min-h-svh">
-        <div className="screen-line-after px-4 py-3">
+        <div className="px-4 py-3">
           <h1 className="font-pixel text-3xl font-semibold">Blogs</h1>
         </div>
 

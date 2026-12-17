@@ -52,12 +52,12 @@ function FavouriteIcon({ kind }: { kind: FavouriteSection["kind"] }) {
 
 export default function MoviesPage() {
   return (
-    <div className="mx-auto border-x border-edge md:max-w-3xl">
+    <div className="mx-auto md:max-w-3xl">
       <PageTopHatch />
 
       <div className="min-h-svh">
         <div>
-          <div className="screen-line-after px-4 py-3">
+          <div className="px-4 py-3">
             <h1 className="font-pixel text-3xl font-semibold">Favourites</h1>
           </div>
           <div className="p-4">
@@ -71,21 +71,17 @@ export default function MoviesPage() {
 
         {FAVOURITE_SECTIONS.map((section) => (
           <div key={section.kind}>
-            <div className="screen-line-before screen-line-after flex items-center gap-2 px-4 py-2">
+            <div className="flex items-center gap-2 border-b border-border/50 px-4 py-2">
               <FavouriteIcon kind={section.kind} />
               <span className="font-medium">{section.label}</span>
             </div>
 
             <div className="relative overflow-hidden py-4">
-              <div className="pointer-events-none absolute inset-y-0 left-1/3 -z-1 w-px bg-edge max-sm:hidden" />
-              <div className="pointer-events-none absolute inset-y-0 left-2/3 -z-1 w-px bg-edge max-sm:hidden" />
-              <div className="pointer-events-none absolute inset-y-0 left-1/2 -z-1 w-px bg-edge sm:hidden" />
-
               <div className="grid grid-cols-2 md:grid-cols-3">
                 {section.items.map((item) => (
                   <div
                     key={item.title}
-                    className="screen-line-before screen-line-after p-3"
+                    className="p-3"
                   >
                     <div className="group relative aspect-2/3 overflow-hidden rounded-xl border border-border bg-muted">
                       <img

@@ -12,7 +12,7 @@ export function Crosshair() {
 
 export function DotPatternBanner() {
   return (
-    <div className="border-x border-edge select-none screen-line-before screen-line-after before:-top-px after:-bottom-px">
+    <div className="select-none">
       <div className="overflow-hidden p-3.5">
         <div className="h-full min-h-[56px] w-full bg-[radial-gradient(var(--pattern-foreground)_1px,transparent_0)] bg-size-[10px_10px] bg-center px-[5px] sm:min-h-[72px] [--pattern-foreground:color-mix(in_oklab,var(--color-zinc-400)_60%,transparent)] dark:[--pattern-foreground:color-mix(in_oklab,var(--color-zinc-600)_60%,transparent)]" />
       </div>
@@ -22,13 +22,19 @@ export function DotPatternBanner() {
 
 export function HatchSeparator() {
   return (
-    <div className="relative flex h-5 w-full border-x border-edge before:absolute before:left-[-100vw] before:-z-1 before:h-5 before:w-[200vw] before:bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] before:bg-size-[10px_10px] before:[--pattern-foreground:color-mix(in_oklab,var(--color-edge)_55%,transparent)]" />
+    <div
+      aria-hidden="true"
+      className="h-5 w-full bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] [--pattern-foreground:color-mix(in_oklab,var(--color-edge)_45%,transparent)]"
+    />
   );
 }
 
 export function PageTopHatch() {
   return (
-    <div className="screen-line-after relative h-8 px-2 before:absolute before:left-[-100vw] before:-z-1 before:h-full before:w-[200vw] before:bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] before:bg-size-[10px_10px] before:[--pattern-foreground:var(--color-edge)]" />
+    <div
+      aria-hidden="true"
+      className="my-2 h-5 w-full bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] [--pattern-foreground:color-mix(in_oklab,var(--color-edge)_45%,transparent)]"
+    />
   );
 }
 
@@ -39,7 +45,7 @@ export function Panel({
   return (
     <section
       data-slot="panel"
-      className={cn("screen-line-before screen-line-after border-x border-edge", className)}
+      className={cn(className)}
       {...props}
     />
   );
@@ -52,7 +58,7 @@ export function PanelHeader({
   return (
     <header
       data-slot="panel-header"
-      className={cn("screen-line-after px-4 py-0.5", className)}
+      className={cn("px-4 py-0.5", className)}
       {...props}
     />
   );

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Crosshair } from "@/components/layout-primitives";
 import { FALLBACK_WAKATIME, USER } from "@/lib/data/profile";
 import { playClickSound } from "@/lib/sound";
 
@@ -132,14 +131,7 @@ export function ProfileHeader({
   const isOnline = !!wakatime?.isOnline;
 
   return (
-    <div className="screen-line-after flex border-x border-edge">
-      <div className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2">
-        <Crosshair />
-      </div>
-      <div className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2">
-        <Crosshair />
-      </div>
-
+    <div className="flex">
       <div className="w-[33%] shrink-0 p-2.5 sm:w-auto sm:shrink-0 sm:px-5 sm:py-3.5">
         <div className="aspect-square h-auto w-full rounded-[12px] border border-border p-[4px] transition duration-300 hover:brightness-90 sm:size-32">
           <div

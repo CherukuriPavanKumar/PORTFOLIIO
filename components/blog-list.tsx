@@ -35,7 +35,7 @@ export function BlogList() {
 
   return (
     <>
-      <div className="screen-line-before screen-line-after p-2">
+      <div className="p-2">
         <div
           role="group"
           aria-label="Filter posts by category"
@@ -80,16 +80,11 @@ export function BlogList() {
       </div>
 
       <div className="relative pt-4">
-        <div className="absolute inset-0 -z-1 grid grid-cols-1 gap-4 max-sm:hidden sm:grid-cols-2">
-          <div className="border-r border-edge" />
-          <div className="border-l border-edge" />
-        </div>
-
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {visiblePosts.map((post) => (
             <div
               key={post.slug}
-              className="max-sm:screen-line-before max-sm:screen-line-after sm:nth-[2n+1]:screen-line-before sm:nth-[2n+1]:screen-line-after p-2"
+              className="p-2"
             >
               <a
                 className="group block"
