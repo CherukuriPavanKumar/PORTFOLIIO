@@ -565,3 +565,34 @@
 .animate-dialog-in {
   animation: dialog-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+@keyframes diagram-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.diagram-flow {
+  stroke-dasharray: 4 4;
+  animation: diagram-flow 1.4s linear infinite;
+}
+
+.work-graph-scroll-fade > div {
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram-flow {
+    animation: none;
+  }
+}
+
+@keyframes galaxy-fill {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: 100%;
+  }
+}

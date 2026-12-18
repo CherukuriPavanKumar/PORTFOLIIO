@@ -1,53 +1,47 @@
 import Link from "next/link";
 import TechBadge from "@/components/ui/tech-badge";
-import { FileTextIcon, PenToolIcon } from "lucide-react";
-import { ArrowUpRightIcon, HBIcon, InducedAIIcon, KeychainIcon, TrophyIcon, UnoloIcon, XIcon } from "@/components/icons";
 import {
-  Tooltip,
-  TooltipPopup,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+  FileTextIcon,
+  FlaskConicalIcon,
+  FolderCodeIcon,
+} from "lucide-react";
+import {
+  ArrowUpRightIcon,
+  TrophyIcon,
+  WebbHeadsIcon,
+  XentroIcon,
+} from "@/components/icons";
 
 const pages = [
   {
     href: "/work",
     title: "Proof of Work",
-    description: "What I built at Keychain, Induced AI and Unolo",
+    description: "What I built at WebbHeads, Xentro, Flashin-Studio",
     icon: <TrophyIcon className="size-4" />,
   },
   {
-    href: "/humanbehavior-work",
-    title: "Human Behavior",
-    description: "Revamping the whole dashboard with Amogh",
-    icon: <HBIcon className="size-4" />,
+    href: "/experiments",
+    title: "Experiments",
+    description: "Research, explorations and things I'm learning",
+    icon: <FlaskConicalIcon className="size-4" />,
   },
   {
-    href: "/design",
-    title: "Design Work",
-    description: "Selected design and frontend work",
-    icon: <PenToolIcon className="size-4" />,
+    href: "/Projects",
+    title: "Projects",
+    description: "Things I've built independently",
+    icon: <FolderCodeIcon className="size-4" />,
   },
   {
-    href: "/skills",
-    title: "Skills",
-    description: "Agent skills I use, mine and other creators'",
+    href: "/milestones",
+    title: "Milestones",
+    description: "Meaningful moments in my journey.",
     icon: <FileTextIcon className="size-4" />,
   },
 ];
 
 const About = () => {
-
   return (
     <div>
-      {/* preload the tooltip avatar so it never shows a loading flash on hover */}
-      <img
-        src="https://lokendrakushwah12.github.io/cdn/amogh.webp"
-        alt=""
-        aria-hidden="true"
-        className="hidden"
-        decoding="async"
-      />
       <div className="p-4 w-full mx-auto space-y-4 pb-8">
         <div className="enter-list text-muted-foreground text-base tracking-tight">
           <div className="">
@@ -57,11 +51,11 @@ const About = () => {
             </h1>
             &nbsp;at&nbsp;
             <TechBadge
-              tag="Keychain"
+              tag="WebbHeads"
               href="https://www.keychain.com/?utm_source=lokendra.tech"
-              icon={<KeychainIcon className="size-3.5" />}
+              icon={<WebbHeadsIcon className="size-3.5 rounded-[2px] object-cover" />}
             />
-            , where we&apos;re building the AI Operating System for food &amp; beverage manufacturers. I care deeply about the details, and I like building products people can trust to get things right.
+            , where we&apos;re building the AI Operating System for Real-Estate Companies. I care deeply about how things work under the hood and how small details come together to make great products.
           </div>
 
           {/* Previously I worked section */}
@@ -70,73 +64,20 @@ const About = () => {
               Previously, I worked at&nbsp;
               {/* Induced AI */}
               <TechBadge
-                tag="Induced AI"
+                tag="Xentro"
                 href="https://www.induced.ai/?utm_source=lokendra.tech"
-                icon={<InducedAIIcon className="size-3.5 rounded-[2px] bg-gradient-to-b from-black to-black/90" />}
+                icon={<XentroIcon className="size-3.5 rounded-[2px] object-cover" />}
               />
-              &nbsp;and&nbsp;
-              {/* Unolo */}
-              <TechBadge
-                tag="Unolo"
-                href="https://unolo.com?utm_source=lokendra.tech"
-                icon={<UnoloIcon className="size-3.5" />}
-              />
-              &nbsp;as a Frontend Engineer.
+              &nbsp;as a Founding Engineer and ran Flashin Studio, an independent agency.
             </div>
           </div>
 
-          {/* whom i have worked with */}
           <div className="mt-6">
             <div className="text-muted-foreground leading-relaxed">
-              Worked with&nbsp;
-              <TooltipProvider delay={0}>
-                <Tooltip>
-                  <TooltipTrigger className="inline-flex">
-                      <TechBadge
-                        tag="Amogh"
-                        href="https://x.com/OfficialAmogh"
-                        icon={<XIcon className="size-3" />}
-                      />
-                  </TooltipTrigger>
-                  <TooltipPopup
-                    side="top"
-                    className="overflow-hidden p-0 **:data-[slot=tooltip-viewport]:p-0"
-                  >
-                    <img
-                      src="https://lokendrakushwah12.github.io/cdn/amogh.webp"
-                      alt="Amogh"
-                      decoding="async"
-                      className="block shrink-0 w-60 object-cover"
-                    />
-                  </TooltipPopup>
-                </Tooltip>
-              </TooltipProvider>
-              &nbsp;to revamp the entire dashboard of&nbsp;
-
-
-              <TooltipProvider delay={0}>
-                <Tooltip>
-                  <TooltipTrigger className="inline-flex">
-                      <TechBadge
-                        tag="Human Behavior"
-                        href="https://www.humanbehavior.co/"
-                        icon={<HBIcon className="size-3.5" />}
-                      />
-                  </TooltipTrigger>
-                  <TooltipPopup
-                    side="top"
-                    className="overflow-hidden p-0 **:data-[slot=tooltip-viewport]:p-0"
-                  >
-                    <img
-                      src="https://lokendrakushwah12.github.io/cdn/hb.webp"
-                      alt="Amogh"
-                      decoding="async"
-                      className="block shrink-0 w-60 object-cover"
-                    />
-                  </TooltipPopup>
-                </Tooltip>
-              </TooltipProvider>
-              .
+              Beyond day-to-day development, I&apos;m deeply curious about AI
+              systems, LLMs, inference engineering, and the ideas shaping
+              what&apos;s next. I like learning by building, experimenting, and
+              following my curiosity wherever it leads.
             </div>
           </div>
           {/* pages */}

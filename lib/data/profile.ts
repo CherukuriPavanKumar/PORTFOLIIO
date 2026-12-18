@@ -104,8 +104,8 @@ export const EDUCATION: EducationItem[] = [
 ];
 
 export const QUOTE = {
-  text: "I was not born with a whole lot of natural talent... but I work hard and I never give up.",
-  author: "Rock Lee",
+  text: "Any intelligent fool can make things bigger and more complex... It takes a touch of genius — and a lot of courage to move in the opposite direction.",
+  author: "E. F. Schumacher",
 };
 
 export const FALLBACK_SPOTIFY = {

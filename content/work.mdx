@@ -1,0 +1,117 @@
+---
+title: "Proof of work"
+description: "A comprehensive overview of my professional journey and experiences"
+---
+
+> I do my best work in flow, when given complex technical challenges that stretch my skills. My strength is taking messy, complicated things and making them simple and clean through iteration and learning.
+>
+> <FlowChart />
+
+<RoleHeading title="Software Engineer at Keychain" date="Sep 2025 - Present" />
+
+Keychain is an ERP for food & beverage manufacturers. I work on the internal AI agent platform and ship features across the frontend and the ERP data layer. I also run frontend releases and I'm on call, so performance work and production incidents are as much the job as the roadmap is.
+
+**The internal AI platform.** [Keychain's internal AI](/internal-tool) agent answers questions about our customers using sales calls, the CRM, email and our data warehouse. It also runs workflows that act on what they find, like a daily brief for each sales rep. Most of the work is deciding what the agent is allowed to see and do, and for whom.
+
+- Built access control: each person only sees the data they're allowed to, can ask for more from their profile, and admins approve it in one place.
+- Let people build their own workflows from SQL queries, AI steps and small bits of code. A workflow only sees what its owner can see, and its queries are checked before it can be turned on.
+- Built a chat where you describe a workflow in plain English and the agent builds or changes it for you.
+- Built a web search step that text on a web page can't take over, with a daily spending limit on every search and AI call.
+- Workflows can now make files (spreadsheets, PDFs, Word docs, slides), share report pages, send Slack messages with buttons and send email from the owner's own inbox. Docs they make can be edited, with full version history.
+- Built a daily meeting digest for sales reps, with a pre-call brief from the CRM and buttons to mark each meeting as held, no-show or rescheduled.
+- Fixed the safety checks that decide who a workflow may message, and added a scored test set for the AI that reviews every change.
+- Redesigned the whole UI on a shared component library, with live progress while a workflow runs and Cmd+K search.
+
+211 PRs (167 merged, 44 open), +138.7K/-16.3K lines of code.
+
+#### Top 2 Contributor to the internal AI platform
+
+![The internal AI platform contributions - 972 commits, 168,192 additions, 25,292 deletions](/experience/lokendra-galaxy-contr.webp)
+
+<GalaxyFlow />
+
+#### What the team said
+
+<ScreenshotGrid>
+
+![Slack: "very good work this week! Don't know how you are managing doing Galaxy, operator mode refactor and on call in parallel", and a reply: "He's a superstar, kudos. He is raising PRs and changes faster than I can read"](/experience/galaxy-praise-week.webp)
+
+![Slack: "great work!" and "This is extremely powerful we have built."](/experience/galaxy-praise-demo.webp)
+
+![Slack: sales asks for the new Galaxy to go live before the evening sales meeting, and hears "the next version of Galaxy is quite amazing" and "Galaxy is really amazing already"](/experience/galaxy-praise-live.webp)
+
+</ScreenshotGrid>
+
+**AI extraction.** I built Customer AI extraction - the shared platform data layer plus the review, approval and bulk error-resolution UI - and fixed false DUPLICATE flagging in document ingestion, load-tested against a 4,500-row customer file.
+
+<ExtractionPipeline />
+
+**Splitting the monolith.** I migrated operator-mode, workflow and production routes out of the monolithic dashboard app into a standalone Next.js app - 34 commits, new route groups, dashboard kept as a rollback target. CI build times went from 16-18 minutes down to 7-9.
+
+<MonolithSplit />
+
+**Root-cause work.** Traced 119 of 326 sales orders with null address foreign keys back to a single ERP migration batch. Bounded 11 vendor billing-address overwrites to one integration window using Postgres audit tables. Fixed multi-page dispatch PDFs rendering overlapping text, work-order quantities silently zeroed by 2-decimal rounding, and delivery dates shifting a day because date-only values were stored as epoch timestamps.
+
+<IncidentTrace />
+
+**Owning releases.** I run frontend releases end to end: sequencing dependent FE/BE merges across three services, resolving release-branch conflicts, verifying on production and writing the release notes. The largest shipped 10 features and fixes in a single release with zero rollbacks.
+
+**The demo platform.** I own the sales demo environments: provisioning went from a full engineering day to under 30 minutes, I re-synced environments that had drifted ~2 months behind production, and caught a 40s+ Start Production regression by benchmarking accounts before it reached a live customer call.
+
+<TechStack items="MCP, Claude Code, Next.js, TypeScript, Tailwind CSS, Zustand, React Query, PostgreSQL, Trino, Metabase, Sentry, PostHog" />
+
+<GitHubGraph username="lokendra-keychain" profileSrc="/experience/lokendra-keychain-gh.webp" scrollFade />
+
+#### Top 6 Contributor to webapp-monorepo
+
+![webapp-monorepo contributions - 336 commits, 288,997 additions, 70,798 deletions](/experience/lokendra-keychain-contr.png)
+
+<LinesBG />
+
+<RoleHeading title="Frontend Engineer at Induced AI" date="Apr 2025 - Sep 2025" />
+
+Worked as a Frontend Engineer at Induced AI, where I built user interfaces for multiple projects that solve real-world problems using AI and AI agents.
+
+#### Top 2 Contributor to the Venus Codebase
+
+![Venus Codebase](/experience/venus.png)
+
+I have ownership of multiple Induced projects:
+
+- **Induced Docs** - A unified doc system using MDX, OpenAPI, with a live API playground over 50+ endpoints
+- **Induced Admin** - Administrative dashboard for developers to manage users and projects
+- **Rexair Academy** - Educational platform and learning management system
+- **Insure Gather** - Extracts fields from driving licences, Emirates IDs and vehicle documents to auto-fill insurance portals via iframe, cutting per-policy entry from 1-2 hours to under 2 minutes
+- **Validex** - A rule-based document validation engine with configurable compliance presets, validating 2,000+ documents at 94% accuracy
+
+![Venus Codebase](/experience/induced-ai.png)
+My work at Induced is considered highly valuable, and I majorly work on the frontend aspects of these projects, ensuring seamless user experiences across complex, multi-agent systems.
+
+<TechStack items="Next.js, Tailwind CSS, Zustand, React Query" />
+
+<LinesBG />
+
+<RoleHeading title="SDE Intern at Unolo" date="Feb 2025 - Apr 2025" />
+
+During my internship at Unolo, I gained valuable hands-on experience in software development and contributed to Unolo panel dashboard projects. My responsibilities included:
+
+- Delivered custom fields for employee management end to end, adopted by 4+ client organisations (50-1,000 employees each) to define their own employee schema without engineering involvement
+- Shipped automated punch-out detection and attendance timeline visualization, eliminating manual attendance entry in favour of fully digital tracking
+- Added confirmation dialogs, filters and permission attributes on destructive actions
+
+<TechStack items="Next.js, Redux, MUI, Tailwind CSS, GraphQL, Git, GitHub" />
+
+<LinesBG />
+
+Throughout my career, I've worked on various projects that have helped me grow as a developer and designer:
+
+- **STASHR**: A bookmark organization tool built with Next.js and MongoDB
+- **MEET-BOT**: Real-time meeting transcription service using Node.js and WebSocket
+- **ANUBHAV**: Web platform for college placement resources and interview experiences, used by 200+ students
+- **PIXA/UI**: Curated collection of versatile Next.js components
+
+<LinesBG />
+
+## Let's Connect
+
+If you're interested in learning more about my experience or discussing potential opportunities, feel free to reach out! I'm always excited to talk about technology, design, and the projects I'm working on.

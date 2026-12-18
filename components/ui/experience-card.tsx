@@ -1,16 +1,17 @@
 "use client";
 import { cn, slugify } from "@/lib/utils";
 import Link from "next/link";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRightIcon, InducedAIIcon, KeychainIcon, SnipeIcon, UnoloIcon } from "@/components/icons";
-
-export enum Company {
-  Keychain = "Keychain",
-  InducedAI = "Induced AI",
-  Unolo = "Unolo",
-  Snipe = "Snipe",
-}
+import { Building2 } from "lucide-react";
+import {
+  ArrowUpRightIcon,
+  FlashinStudioIcon,
+  SnipeIcon,
+  UnoloIcon,
+  WebbHeadsIcon,
+  XentroIcon,
+} from "@/components/icons";
 
 type ExperienceCardProps = {
   id: number;
@@ -24,24 +25,30 @@ type ExperienceCardProps = {
   description: string;
 };
 
-const getIcon = (companyName: string): React.ReactNode | null => {
-  const iconMap: Record<Company, React.ReactNode> = {
-    [Company.Keychain]: (
-      <KeychainIcon className="size-11 sm:size-12 bg-[#FFEC44] border rounded-lg" />
-    ),
-    [Company.InducedAI]: (
-      <InducedAIIcon className="size-11 sm:size-12 bg-[#090909] border rounded-lg" />
-    ),
-    [Company.Unolo]: (
-      <UnoloIcon className="size-11 sm:size-12 bg-muted/50 backdrop-blur-2xl p-2 border rounded-lg" />
-    ),
-    [Company.Snipe]: (
-      <SnipeIcon className="size-11 sm:size-12 bg-[#25224D] border rounded-lg" />
-    ),
-  };
+const logoClass = "size-11 rounded-lg border object-cover sm:size-12";
 
-  const company = Object.values(Company).find((c) => c === companyName);
-  return company ? iconMap[company as Company] : null;
+const iconMap: Record<string, React.ReactNode> = {
+  WebbHeads: <WebbHeadsIcon className={`${logoClass} bg-black`} />,
+  Keychain: <WebbHeadsIcon className={`${logoClass} bg-black`} />,
+  "Flashin-Studio": (
+    <FlashinStudioIcon className={`${logoClass} bg-black`} />
+  ),
+  Xentro: <XentroIcon className={logoClass} />,
+  "Induced AI": <XentroIcon className={logoClass} />,
+  Unolo: (
+    <UnoloIcon className="size-11 rounded-lg border bg-muted/50 p-2 backdrop-blur-2xl sm:size-12" />
+  ),
+  Snipe: (
+    <SnipeIcon className="size-11 rounded-lg border bg-[#25224D] sm:size-12" />
+  ),
+};
+
+const getIcon = (companyName: string): React.ReactNode => {
+  return (
+    iconMap[companyName] ?? (
+      <Building2 className={`${logoClass} p-2 text-muted-foreground`} />
+    )
+  );
 };
 
 const ExperienceCard = ({
@@ -55,6 +62,11 @@ const ExperienceCard = ({
   description,
 }: ExperienceCardProps) => {
   const Icon = getIcon(companyName);
+  const companyUrl = link.trim()
+    ? /^https?:\/\//i.test(link)
+      ? link
+      : `https://${link}`
+    : null;
   const hasDescription = description.trim().length > 0;
   const [isOpen, setIsOpen] = useState(isFirst && hasDescription);
 
@@ -82,6 +94,22 @@ const ExperienceCard = ({
     );
   };
 
+  const renderDescriptionLine = (line: string) => {
+    return line.split(/(\*\*.+?\*\*)/g).map((part, index) => {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        return (
+          <strong key={`exp-strong-${index}`}>{part.slice(2, -2)}</strong>
+        );
+      }
+
+      return (
+        <Fragment key={`exp-part-${index}`}>
+          {withInternalToolLink(part)}
+        </Fragment>
+      );
+    });
+  };
+
   const renderDescription = (value: string) => {
     const lines = value
       .split("\n")
@@ -92,13 +120,17 @@ const ExperienceCard = ({
 
     if (bulletLines.length === 0) {
       if (lines.length <= 1) {
-        return <p className="text-sm text-muted-foreground">{value}</p>;
+        return (
+          <p className="text-sm text-muted-foreground">
+            {renderDescriptionLine(value)}
+          </p>
+        );
       }
 
       return (
         <ul className="list-disc pl-4 text-sm text-muted-foreground space-y-1">
           {lines.map((line, index) => (
-            <li key={`exp-line-${index}`}>{withInternalToolLink(line)}</li>
+            <li key={`exp-line-${index}`}>{renderDescriptionLine(line)}</li>
           ))}
         </ul>
       );
@@ -108,12 +140,14 @@ const ExperienceCard = ({
       <div className="space-y-2">
         {textLines.map((line, index) => (
           <p key={`exp-text-${index}`} className="text-sm text-muted-foreground">
-            {line}
+            {renderDescriptionLine(line)}
           </p>
         ))}
         <ul className="list-disc pl-4 text-sm text-muted-foreground space-y-1">
           {bulletLines.map((line, index) => (
-            <li key={`exp-bullet-${index}`}>{line.replace(/^-\\s+/, "")}</li>
+            <li key={`exp-bullet-${index}`}>
+              {renderDescriptionLine(line.replace(/^-\s+/, ""))}
+            </li>
           ))}
         </ul>
       </div>
@@ -124,13 +158,25 @@ const ExperienceCard = ({
     <div className="flex flex-col px-2 md:px-4 gap-2 group z-20">
       <div className="flex items-start gap-3 transition-opacity duration-150 group-hover/experience:opacity-40 group-hover:opacity-100!">
         <div className="flex flex-col items-center self-stretch">
-          <Link
-            href={link}
-            target="_blank"
-            className="icon-container size-11 sm:size-12 aspect-square"
-          >
-            {Icon}
-          </Link>
+          {companyUrl ? (
+            <Link
+              href={companyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${companyName} website`}
+              className="icon-container flex size-11 aspect-square items-center justify-center sm:size-12"
+            >
+              {Icon}
+            </Link>
+          ) : (
+            <div
+              role="img"
+              aria-label={`${companyName} logo`}
+              className="icon-container flex size-11 aspect-square items-center justify-center sm:size-12"
+            >
+              {Icon}
+            </div>
+          )}
           <div
             className={cn(
               "w-px bg-border flex-1",

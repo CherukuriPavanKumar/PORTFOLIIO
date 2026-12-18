@@ -107,6 +107,21 @@ export function KeychainIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function WebbHeadsIcon(props: ImgHTMLAttributes<HTMLImageElement>) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/webbheads_logo.jpg" alt="WebbHeads" {...props} />;
+}
+
+export function FlashinStudioIcon(props: ImgHTMLAttributes<HTMLImageElement>) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/Flashin%20Studio%20Logo.png" alt="Flashin Studio" {...props} />;
+}
+
+export function XentroIcon(props: ImgHTMLAttributes<HTMLImageElement>) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/XentroLogo.png" alt="Xentro" {...props} />;
+}
+
 export function InducedAIIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg

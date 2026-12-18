@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useRef, useState } from "react";
+import Image from "next/image";
 import {
   Panel,
   PanelBody,
@@ -104,40 +105,13 @@ export function ConnectSection() {
           <div className="flex flex-wrap items-center gap-2.5 overflow-visible sm:gap-3">
             <HoverPreview
               content={
-                <div className="w-[300px] sm:w-[340px]">
-                  <div className="rounded-2xl border border-neutral-200 bg-white px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900">
-                    <div className="flex items-center gap-3">
-                      <img
-                        src="/github.png"
-                        alt="Dhruv Jaradi"
-                        width={56}
-                        height={56}
-                        className="h-14 w-14 rounded-full object-cover"
-                      />
-                      <div>
-                        <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">
-                          Dhruv Jaradi
-                        </p>
-                        <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                          @JDhruv14 · he/him
-                        </p>
-                      </div>
-                    </div>
-                    <p className="mt-3 text-xs text-neutral-700 dark:text-neutral-300">
-                      Engineer | 22 | Geek
-                    </p>
-                    <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
-                      <span className="font-medium text-neutral-900 dark:text-neutral-50">
-                        10+
-                      </span>{" "}
-                      repos ·{" "}
-                      <span className="font-medium text-neutral-900 dark:text-neutral-50">
-                        Open source
-                      </span>{" "}
-                      enthusiast
-                    </p>
-                  </div>
-                </div>
+                <Image
+                  src="/github1.png"
+                  alt="GitHub profile"
+                  width={1288}
+                  height={638}
+                  className="block h-auto max-w-[300px] rounded-sm"
+                />
               }
             >
               <a
@@ -164,41 +138,12 @@ export function ConnectSection() {
 
             <HoverPreview
               content={
-                <img
-                  src="/twitter.png"
-                  alt="Twitter"
-                  className="h-auto max-w-[300px] rounded-sm"
-                />
-              }
-            >
-              <a
-                className="touch-manipulation active:opacity-75"
-                href={USER.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div className={CHIP_CLASS}>
-                  <svg
-                    stroke="currentColor"
-                    fill="currentColor"
-                    strokeWidth="0"
-                    viewBox="0 0 512 512"
-                    className={ICON_CLASS}
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z" />
-                  </svg>
-                  <span className={LABEL_CLASS}>Twitter</span>
-                </div>
-              </a>
-            </HoverPreview>
-
-            <HoverPreview
-              content={
-                <img
-                  src="/linkedin.jpeg"
-                  alt="LinkedIn"
-                  className="h-auto max-w-[300px] rounded-sm"
+                <Image
+                  src="/linkedin.png"
+                  alt="LinkedIn profile"
+                  width={792}
+                  height={445}
+                  className="block h-auto max-w-[300px] rounded-sm"
                 />
               }
             >
@@ -243,29 +188,6 @@ export function ConnectSection() {
                     <path d="M437.332 80H74.668C51.199 80 32 99.198 32 122.667v266.666C32 412.802 51.199 432 74.668 432h362.664C460.801 432 480 412.802 480 389.333V122.667C480 99.198 460.801 80 437.332 80zM432 170.667L256 288 80 170.667V128l176 117.333L432 128v42.667z" />
                   </svg>
                   <span className={LABEL_CLASS}>Mail</span>
-                </div>
-              </a>
-            </HoverPreview>
-
-            <HoverPreview content="Read my articles on Medium" padded>
-              <a
-                className="touch-manipulation active:opacity-75"
-                href={USER.medium}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div className={CHIP_CLASS}>
-                  <svg
-                    stroke="currentColor"
-                    fill="currentColor"
-                    strokeWidth="0"
-                    viewBox="0 0 448 512"
-                    className={ICON_CLASS}
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path d="M0 32v448h448V32H0zm372.2 106.1l-24 23c-2.1 1.6-3.1 4.2-2.7 6.7v169.3c-.4 2.6.6 5.2 2.7 6.7l23.5 23v5.1h-118V367l24.3-23.6c2.4-2.4 2.4-3.1 2.4-6.7V199.8l-67.6 171.6h-9.1L125 199.8v115c-.7 4.8 1 9.7 4.4 13.2l31.6 38.3v5.1H71.2v-5.1l31.6-38.3c3.4-3.5 4.9-8.4 4.1-13.2v-133c.4-3.7-1-7.3-3.8-9.8L75 138.1V133h87.3l67.4 148L289 133.1h83.2v5z" />
-                  </svg>
-                  <span className={LABEL_CLASS}>Medium</span>
                 </div>
               </a>
             </HoverPreview>
