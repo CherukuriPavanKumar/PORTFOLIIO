@@ -1,0 +1,600 @@
+/*
+ * Motion for /hobbies. Everything is transform / opacity / stroke-dash based.
+ * Idle loops are few and small; the "play" sequences run only while a stage
+ * has data-playing="true" (set on hover, tap, click or keyboard focus).
+ */
+
+.stage {
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* elements that rotate or scale pivot on their own box; static SVG
+   transform attributes elsewhere keep their normal user-space origin */
+.impact,
+.rosette,
+.waveAmp,
+.arm,
+.armLate,
+.ring,
+.press,
+.racketL,
+.racketR {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ── heading caret ─────────────────────────────────────────────── */
+
+.caret {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── boxing ────────────────────────────────────────────────────── */
+
+.bob {
+  animation: bob 2.8s ease-in-out infinite;
+}
+
+.bobLate {
+  animation: bob 2.8s ease-in-out -1.4s infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.stage[data-playing="true"] .jab {
+  animation: jab 0.85s var(--ease-out) both;
+}
+
+@keyframes jab {
+  0% {
+    transform: translateX(0);
+  }
+  30%,
+  48% {
+    transform: translateX(78px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.stage[data-playing="true"] .guard {
+  animation: guard 0.85s var(--ease-out) both;
+}
+
+@keyframes guard {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  30%,
+  48% {
+    transform: translate(-6px, -3px);
+  }
+}
+
+.punchPath {
+  stroke-dasharray: 90;
+  stroke-dashoffset: 90;
+  opacity: 0;
+}
+
+.stage[data-playing="true"] .punchPath {
+  animation: punch-path 0.85s var(--ease-out) both;
+}
+
+@keyframes punch-path {
+  0% {
+    stroke-dashoffset: 90;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  30% {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.impact {
+  opacity: 0;
+}
+
+.stage[data-playing="true"] .impact {
+  animation: impact 0.85s ease-out both;
+}
+
+@keyframes impact {
+  0%,
+  26% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  34% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  62%,
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+.stage[data-playing="true"] .pad {
+  animation: pad 0.85s var(--ease-out) both;
+}
+
+@keyframes pad {
+  0%,
+  28% {
+    transform: translateX(0);
+  }
+  38% {
+    transform: translateX(7px);
+  }
+  70%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.stage[data-playing="true"] .ropes {
+  animation: ropes 0.85s ease-out both;
+}
+
+@keyframes ropes {
+  0%,
+  30% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(1.5px);
+  }
+  55% {
+    transform: translateY(-1px);
+  }
+  70%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.roundRing {
+  stroke-dasharray: 113.1;
+  stroke-dashoffset: 34;
+}
+
+.stage[data-playing="true"] .roundRing {
+  animation: round 0.85s var(--ease-out) forwards;
+}
+
+@keyframes round {
+  to {
+    stroke-dashoffset: 26;
+  }
+}
+
+/* ── guitar ────────────────────────────────────────────────────── */
+
+.stage[data-playing="true"] .string {
+  animation: vibrate var(--d, 70ms) linear 22 alternate;
+}
+
+@keyframes vibrate {
+  from {
+    transform: translateY(-0.7px);
+  }
+  to {
+    transform: translateY(0.7px);
+  }
+}
+
+.pluck {
+  stroke-dasharray: 18 400;
+  stroke-dashoffset: 418;
+  opacity: 0;
+}
+
+.stage[data-playing="true"] .pluck {
+  animation: pluck 1.3s ease-out both;
+}
+
+@keyframes pluck {
+  0% {
+    stroke-dashoffset: 418;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.note {
+  opacity: 0;
+}
+
+.stage[data-playing="true"] .note {
+  animation: note-rise 1.6s ease-out var(--delay, 0s) both;
+}
+
+@keyframes note-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+
+.stage[data-playing="true"] .rosette {
+  animation: rosette 1.6s ease-out both;
+}
+
+@keyframes rosette {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  30% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+}
+
+.stage[data-playing="true"] .waveScroll {
+  animation: wave-scroll 0.4s linear 4;
+}
+
+@keyframes wave-scroll {
+  to {
+    transform: translateX(-40px);
+  }
+}
+
+.stage[data-playing="true"] .waveAmp {
+  animation: wave-amp 1.6s ease-out both;
+}
+
+@keyframes wave-amp {
+  0% {
+    transform: scaleY(1);
+  }
+  15% {
+    transform: scaleY(2.6);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* ── swimming ──────────────────────────────────────────────────── */
+
+.drift {
+  animation: drift 16s linear infinite;
+}
+
+.driftSlow {
+  animation: drift 24s linear infinite reverse;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-60px);
+  }
+}
+
+.stage[data-playing="true"] .swimmer {
+  animation: swim 3.4s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+
+@keyframes swim {
+  to {
+    transform: translateX(470px);
+  }
+}
+
+.stage[data-playing="true"] .arm {
+  animation: arm 0.42s ease-in-out 8 alternate;
+}
+
+.stage[data-playing="true"] .armLate {
+  animation: arm 0.42s ease-in-out 0.21s 8 alternate;
+}
+
+@keyframes arm {
+  from {
+    transform: rotate(-22deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}
+
+.ring {
+  opacity: 0;
+}
+
+.stage[data-playing="true"] .ring {
+  animation: ring 1.8s ease-out var(--delay, 0s) both;
+}
+
+@keyframes ring {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* ── badminton ─────────────────────────────────────────────────── */
+
+.shuttle {
+  offset-path: path("M75,140 C130,30 230,30 285,140");
+  offset-rotate: auto;
+  offset-distance: 0%;
+}
+
+.stage[data-side="1"] .shuttle {
+  offset-distance: 100%;
+}
+
+.stage[data-side="0"] .shuttle {
+  offset-rotate: reverse;
+}
+
+.stage[data-playing="true"][data-side="1"] .shuttle {
+  animation: fly-out 1.25s cubic-bezier(0.3, 0.15, 0.3, 1) both;
+}
+
+.stage[data-playing="true"][data-side="0"] .shuttle {
+  animation: fly-back 1.25s cubic-bezier(0.3, 0.15, 0.3, 1) both;
+}
+
+@keyframes fly-out {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes fly-back {
+  from {
+    offset-distance: 100%;
+  }
+  to {
+    offset-distance: 0%;
+  }
+}
+
+.trailOut,
+.trailBack {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  opacity: 0;
+}
+
+.stage[data-playing="true"][data-side="1"] .trailOut,
+.stage[data-playing="true"][data-side="0"] .trailBack {
+  animation: trail 1.25s cubic-bezier(0.3, 0.15, 0.3, 1) both;
+}
+
+@keyframes trail {
+  0% {
+    stroke-dashoffset: 320;
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.racketL,
+.racketR {
+  transform-origin: 50% 100% !important;
+}
+
+.stage[data-playing="true"][data-side="1"] .racketL {
+  animation: swing-l 0.5s var(--ease-out) both;
+}
+
+.stage[data-playing="true"][data-side="0"] .racketR {
+  animation: swing-r 0.5s var(--ease-out) both;
+}
+
+@keyframes swing-l {
+  0% {
+    transform: rotate(0);
+  }
+  35% {
+    transform: rotate(-28deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes swing-r {
+  0% {
+    transform: rotate(0);
+  }
+  35% {
+    transform: rotate(28deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+/* ── gaming ────────────────────────────────────────────────────── */
+
+.indicator {
+  animation: indicator 2.6s ease-in-out infinite;
+}
+
+.indicatorLate {
+  animation: indicator 2.6s ease-in-out -1.3s infinite;
+}
+
+@keyframes indicator {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.link {
+  stroke-dasharray: 3 5;
+}
+
+.stage[data-playing="true"] .link {
+  animation: link 0.5s linear 3;
+}
+
+@keyframes link {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.stage[data-playing="true"] .stickA {
+  animation: stick-a 1.3s ease-in-out both;
+}
+
+.stage[data-playing="true"] .stickB {
+  animation: stick-b 1.3s ease-in-out 0.15s both;
+}
+
+@keyframes stick-a {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  30% {
+    transform: translate(-3px, -2px);
+  }
+  65% {
+    transform: translate(3px, 1px);
+  }
+}
+
+@keyframes stick-b {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  35% {
+    transform: translate(2px, -3px);
+  }
+  70% {
+    transform: translate(-3px, 2px);
+  }
+}
+
+.press {
+  opacity: 0;
+}
+
+.stage[data-playing="true"] .press {
+  animation: press 0.6s ease-out var(--delay, 0s) both;
+}
+
+@keyframes press {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(0.75);
+  }
+}
+
+.stage[data-playing="true"] .hop {
+  animation: hop 0.55s cubic-bezier(0.3, 0.7, 0.4, 1) var(--delay, 0s) 2 both;
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-14px);
+  }
+}
+
+.screenFlash {
+  opacity: 0;
+}
+
+.stage[data-playing="true"] .screenFlash {
+  animation: screen-flash 1.3s ease-out both;
+}
+
+@keyframes screen-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+
+/* ── reduced motion: static illustrations, nothing loops ──────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .caret {
+    animation: none !important;
+    transition: none !important;
+  }
+}

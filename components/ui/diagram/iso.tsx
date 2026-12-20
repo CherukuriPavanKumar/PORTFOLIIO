@@ -108,14 +108,18 @@ export const mark = (tint: Tint) =>
 /* ---------- a story: nodes, edges and the scenes that light them ---------- */
 
 export type ObjProps = { p: Proj; tint: Tint; step: number };
-export type EdgeState = "idle" | "ok" | "bad" | "taint" | "replay";
+export type EdgeState = "idle" | "ok" | "bad" | "taint" | "replay" | "dotted";
 export type PillTone = "ok" | "bad" | "muted";
+
+type EdgeMarker = [x: number, y: number, angle: number];
+type EdgeLabel = { text: string; x: number; y: number };
 
 export type IsoNode = {
   x: number;
   y: number;
   title: string;
-  sub: string;
+  sub?: string;
+  subLines?: string[];
   Obj: (p: ObjProps) => ReactNode;
   /** platform side, in world units */
   size?: number;
@@ -175,6 +179,16 @@ const edgeClass: Record<EdgeState, string> = {
   taint: "stroke-rose-500/60 [stroke-dasharray:5_3]",
   replay: "stroke-current/60 [stroke-dasharray:4_4] diagram-flow",
   idle: "stroke-muted-foreground/20 [stroke-dasharray:2_4]",
+  dotted: "stroke-muted-foreground/55 [stroke-dasharray:3_4]",
+};
+
+const arrowClass: Record<EdgeState, string> = {
+  ok: "fill-current/70",
+  bad: "fill-rose-500/70",
+  taint: "fill-rose-500/60",
+  replay: "fill-current/60",
+  idle: "fill-muted-foreground/20",
+  dotted: "fill-muted-foreground/55",
 };
 
 export function IsoStory<N extends string, E extends string>({
@@ -185,6 +199,7 @@ export function IsoStory<N extends string, E extends string>({
   order,
   edges,
   scenes,
+  stageDurationMs = STEP_MS,
 }: {
   /** text colour class; every accent reads it via currentColor */
   tone: string;
@@ -193,8 +208,18 @@ export function IsoStory<N extends string, E extends string>({
   nodes: Record<N, IsoNode>;
   /** paint order, back to front */
   order: N[];
-  edges: Record<E, { d: string; stop?: [number, number] }>;
+  edges: Record<
+    E,
+    {
+      d: string;
+      stop?: [number, number];
+      arrow?: EdgeMarker;
+      arrowStart?: EdgeMarker;
+      label?: EdgeLabel;
+    }
+  >;
   scenes: IsoScene<N, E>[];
+  stageDurationMs?: number;
 }) {
   const uid = useId().replace(/:/g, "");
   const [step, setStep] = useState(0);
@@ -212,24 +237,36 @@ export function IsoStory<N extends string, E extends string>({
 
   useEffect(() => {
     if (!playing) return;
-    const t = setTimeout(() => setStep((s) => (s + 1) % scenes.length), STEP_MS);
+    const t = setTimeout(() => setStep((s) => (s + 1) % scenes.length), stageDurationMs);
     return () => clearTimeout(t);
-  }, [playing, step, scenes.length]);
+  }, [playing, step, scenes.length, stageDurationMs]);
 
   const scene = scenes[step];
 
   return (
     <figure ref={ref} className={`not-prose my-6 ${tone}`}>
-      <svg viewBox={`0 0 600 ${h}`} role="img" aria-label={label} className="block w-full">
+      <div
+        role="region"
+        aria-label={`${label} diagram`}
+        tabIndex={0}
+        className="overflow-x-auto"
+      >
+      <svg
+        viewBox={`0 0 600 ${h}`}
+        role="img"
+        aria-label={label}
+        className="block w-full max-[640px]:min-w-[560px]"
+      >
         {/* edges first, so platforms sit on top of their ends */}
         {(Object.keys(edges) as E[]).map((id) => {
+          const edge = edges[id];
           const state = scene.edges[id] ?? "idle";
-          const stop = edges[id].stop;
+          const stop = edge.stop;
           return (
             <g key={id}>
               <path
                 id={`${uid}-${id}`}
-                d={edges[id].d}
+                d={edge.d}
                 fill="none"
                 strokeWidth={1.4}
                 className={`${edgeClass[state]} transition-[stroke] duration-500`}
@@ -252,6 +289,30 @@ export function IsoStory<N extends string, E extends string>({
                   <circle r={6} className="fill-background stroke-rose-500" strokeWidth={1.2} />
                   <path d="M-2.4 -2.4 L2.4 2.4 M2.4 -2.4 L-2.4 2.4" className="stroke-rose-500" strokeWidth={1.3} strokeLinecap="round" />
                 </g>
+              )}
+              {edge.arrow && (
+                <path
+                  d="M-4 -3 L2 0 L-4 3 Z"
+                  transform={`translate(${edge.arrow[0]} ${edge.arrow[1]}) rotate(${edge.arrow[2]})`}
+                  className={`${arrowClass[state]} transition-colors duration-500`}
+                />
+              )}
+              {edge.arrowStart && (
+                <path
+                  d="M-4 -3 L2 0 L-4 3 Z"
+                  transform={`translate(${edge.arrowStart[0]} ${edge.arrowStart[1]}) rotate(${edge.arrowStart[2]})`}
+                  className={`${arrowClass[state]} transition-colors duration-500`}
+                />
+              )}
+              {edge.label && (
+                <text
+                  x={edge.label.x}
+                  y={edge.label.y}
+                  textAnchor="middle"
+                  className="fill-muted-foreground text-[8.5px]"
+                >
+                  {edge.label.text}
+                </text>
               )}
             </g>
           );
@@ -277,8 +338,19 @@ export function IsoStory<N extends string, E extends string>({
               <text x={n.x} y={labelY} textAnchor="middle" className="fill-foreground/80 text-[10.5px]">
                 {n.title}
               </text>
-              <text x={n.x} y={labelY + 12} textAnchor="middle" className="fill-muted-foreground/70 text-[8.5px]">
-                {n.sub}
+              <text
+                x={n.x}
+                y={labelY + 12}
+                textAnchor="middle"
+                className="fill-muted-foreground/70 text-[8.5px]"
+              >
+                {n.subLines
+                  ? n.subLines.map((line, index) => (
+                      <tspan key={line} x={n.x} dy={index === 0 ? 0 : 10}>
+                        {line}
+                      </tspan>
+                    ))
+                  : n.sub}
               </text>
             </g>
           );
@@ -292,6 +364,7 @@ export function IsoStory<N extends string, E extends string>({
           return <Pill key={`${step}-${id}`} x={n.x + dx} y={n.y + dy} text={pill.text} tone={pill.tone} />;
         })}
       </svg>
+      </div>
 
       <p aria-live="polite" className="mt-1 min-h-[2.6em] text-[12px] leading-relaxed text-muted-foreground/80">
         {scene.caption}
@@ -312,7 +385,7 @@ export function IsoStory<N extends string, E extends string>({
                 className="block h-full rounded-full bg-current"
                 style={{
                   width: i < step || (i === step && !playing) ? "100%" : i === step ? undefined : "0%",
-                  animation: i === step && playing ? `galaxy-fill ${STEP_MS}ms linear forwards` : undefined,
+                  animation: i === step && playing ? `galaxy-fill ${stageDurationMs}ms linear forwards` : undefined,
                 }}
               />
             </span>

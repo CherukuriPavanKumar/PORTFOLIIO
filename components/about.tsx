@@ -26,7 +26,7 @@ const pages = [
     icon: <FlaskConicalIcon className="size-4" />,
   },
   {
-    href: "/Projects",
+    href: "/projects",
     title: "Projects",
     description: "Things I've built independently",
     icon: <FolderCodeIcon className="size-4" />,
@@ -52,7 +52,7 @@ const About = () => {
             &nbsp;at&nbsp;
             <TechBadge
               tag="WebbHeads"
-              href="https://www.keychain.com/?utm_source=lokendra.tech"
+              href="https://webbheads.com"
               icon={<WebbHeadsIcon className="size-3.5 rounded-[2px] object-cover" />}
             />
             , where we&apos;re building the AI Operating System for Real-Estate Companies. I care deeply about how things work under the hood and how small details come together to make great products.
@@ -62,13 +62,12 @@ const About = () => {
           <div className="mt-6">
             <div className="text-muted-foreground leading-relaxed">
               Previously, I worked at&nbsp;
-              {/* Induced AI */}
               <TechBadge
                 tag="Xentro"
-                href="https://www.induced.ai/?utm_source=lokendra.tech"
+                href="https://xentro.in"
                 icon={<XentroIcon className="size-3.5 rounded-[2px] object-cover" />}
               />
-              &nbsp;as a Founding Engineer and ran Flashin Studio, an independent agency.
+              &nbsp;as Tech and Development Head and ran Flashin Studio, an independent agency.
             </div>
           </div>
 

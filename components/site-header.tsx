@@ -8,11 +8,7 @@ import { MobileBunny } from "@/components/mobile-bunny";
 import { useTheme } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
 
-const MORE_ITEMS = [
-  { title: "Blogs", href: "/blog" },
-  { title: "Books", href: "/books" },
-  { title: "Favourites", href: "/movies" },
-];
+const MORE_ITEMS = [{ title: "Hobbies", href: "/hobbies" }];
 
 const ALL_NAV_ITEMS = [
   { title: "Home", href: "/" },
@@ -90,7 +86,10 @@ export function SiteHeader() {
       className="sticky top-0 z-50 max-w-screen overflow-x-clip bg-background px-2 pt-2 transition-shadow duration-300 data-[affix=true]:shadow-[0_0_16px_0_black]/8 dark:data-[affix=true]:shadow-[0_0_16px_0_black]"
     >
       <div
-        className="mx-auto flex h-12 items-center justify-between gap-2 px-2 transition-[border-color] sm:gap-4 md:max-w-3xl"
+        className={cn(
+          "mx-auto flex h-12 items-center justify-between gap-2 px-2 transition-[border-color] sm:gap-4",
+          pathname === "/" ? "md:max-w-3xl" : "md:max-w-4xl"
+        )}
         data-header-container="true"
       >
         <Link
@@ -98,7 +97,8 @@ export function SiteHeader() {
           aria-label="Home"
           href="/"
         >
-          <img src="/icon.svg" alt="Dhruv Jaradi" className="h-9 w-9" />
+          <img src="/pk-logo-white.svg" alt="" className="hidden h-5 w-auto dark:block" />
+          <img src="/pk-logo-black.svg" alt="" className="h-5 w-auto dark:hidden" />
         </Link>
 
         <div className="flex-1" />

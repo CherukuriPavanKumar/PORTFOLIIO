@@ -1,14 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { FALLBACK_WAKATIME, USER } from "@/lib/data/profile";
+import { USER } from "@/lib/data/profile";
 import { playClickSound } from "@/lib/sound";
-
-interface WakaTimeStatus {
-  isOnline: boolean;
-  todayText: string | null;
-  todaySeconds: number;
-}
 
 export function ProfileHeader({
   initialVisitorCount = USER.initialVisitorCount,
@@ -23,7 +17,6 @@ export function ProfileHeader({
   const [visitorCount, setVisitorCount] = useState<number | null>(
     initialVisitorCount
   );
-  const [wakatime, setWakatime] = useState<WakaTimeStatus | null>(null);
   const timersRef = useRef<number[]>([]);
   const lockingRef = useRef(false);
 
@@ -47,30 +40,6 @@ export function ProfileHeader({
 
     const timer = window.setTimeout(() => void fetchVisitors(), 800);
     return () => window.clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-    const loadWaka = async () => {
-      try {
-        const res = await fetch("/r/w4a2");
-        if (res.ok) {
-          const data = await res.json();
-          if (active) setWakatime(data);
-          return;
-        }
-      } catch {
-        // fallback below
-      }
-      if (active) setWakatime(FALLBACK_WAKATIME);
-    };
-
-    void loadWaka();
-    const interval = window.setInterval(() => void loadWaka(), 60000);
-    return () => {
-      active = false;
-      window.clearInterval(interval);
-    };
   }, []);
 
   const toggleAvatar = useCallback((e?: React.MouseEvent) => {
@@ -128,7 +97,6 @@ export function ProfileHeader({
 
   const currentSrc = altPfp ? "/pfp2.png" : "/pfp1.png";
   const currentTagline = USER.taglines[taglineIdx];
-  const isOnline = !!wakatime?.isOnline;
 
   return (
     <div className="flex">
@@ -285,27 +253,6 @@ export function ProfileHeader({
             </span>
           </span>
         </p>
-
-        <span
-          className="flex min-h-4 items-center gap-1.5 font-mono text-xs text-muted-foreground"
-          aria-live="polite"
-        >
-          {isOnline ? (
-            <span className="relative flex h-1.5 w-1.5 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-green-500" />
-            </span>
-          ) : (
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground/40" />
-          )}
-          <span>
-            {wakatime
-              ? isOnline
-                ? "Coding · Cooking something"
-                : "Idle · Currently sleeping"
-              : "Checking activity..."}
-          </span>
-        </span>
       </div>
 
       {previewOpen && (

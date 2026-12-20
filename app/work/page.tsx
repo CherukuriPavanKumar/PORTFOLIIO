@@ -7,18 +7,16 @@ import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { TrophyIcon } from "@/components/icons";
+import { ConnectSection } from "@/components/connect-section";
 import ImageModal, {
   ImageGalleryProvider,
 } from "@/components/ui/image-modal";
-import GitHubGraph from "@/components/ui/github-graph";
-import FlowChart from "@/components/ui/flow-chart";
 import {
-  ExtractionPipeline,
-  IncidentTrace,
-  MonolithSplit,
-} from "@/components/ui/diagram";
-import { GalaxyFlow } from "@/components/ui/diagram/galaxy-flow";
-import LinesBG from "@/components/ui/lines-bg";
+  GaussianSplatPipeline,
+  VeridicaPublishingArchitecture,
+  XentroPlatformArchitecture,
+} from "@/components/ui/diagram/work-diagrams";
+import { HatchSeparator } from "@/components/layout-primitives";
 import HashScroll from "@/components/ui/hash-scroll";
 import RoleHeading from "@/components/ui/role-heading";
 import TechStack from "@/components/ui/tech-stack";
@@ -68,31 +66,17 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-function WorkGitHubGraph({
-  username,
-  profileSrc,
-  scrollFade,
-}: {
-  username: string;
-  profileSrc?: string;
-  scrollFade?: boolean;
-}) {
-  return (
-    <div className={scrollFade ? "work-graph-scroll-fade" : undefined}>
-      <GitHubGraph username={username} profileSrc={profileSrc} />
-    </div>
-  );
-}
-
 function tocFromMdx(source: string) {
   const items: { title: string; url: string; depth: number }[] = [];
 
   for (const line of source.split("\n")) {
-    const role = line.match(/<RoleHeading\s+title="([^"]+)"/);
+    const role = line.match(
+      /<RoleHeading\s+title="([^"]+)"(?:\s+id="([^"]+)")?/,
+    );
     if (role) {
       items.push({
         title: role[1],
-        url: `#${slugify(role[1])}`,
+        url: `#${role[2] ?? slugify(role[1])}`,
         depth: 2,
       });
       continue;
@@ -119,6 +103,16 @@ function tocFromMdx(source: string) {
   return items;
 }
 
+function WorkConnectSection() {
+  return (
+    <ConnectSection
+      showTitle={false}
+      compact
+      showPreviews={false}
+    />
+  );
+}
+
 const components = {
   h1: ({ children }: { children: ReactNode }) => (
     <h1 className="mb-6 text-2xl font-semibold tracking-tight text-foreground/70">
@@ -134,7 +128,10 @@ const components = {
     </h2>
   ),
   h3: ({ children }: { children: ReactNode }) => (
-    <h3 className="mb-3 mt-10 text-base font-medium tracking-tight text-foreground/80">
+    <h3
+      id={slugify(String(children))}
+      className="mb-3 mt-10 scroll-mt-24 text-base font-medium tracking-tight text-foreground/80"
+    >
       {children}
     </h3>
   ),
@@ -213,15 +210,13 @@ const components = {
       {children}
     </div>
   ),
-  ExtractionPipeline,
-  FlowChart,
-  GalaxyFlow,
-  GitHubGraph: WorkGitHubGraph,
-  IncidentTrace,
-  LinesBG,
-  MonolithSplit,
+  HatchSeparator,
+  ConnectSection: WorkConnectSection,
   RoleHeading,
   TechStack,
+  GaussianSplatPipeline,
+  VeridicaPublishingArchitecture,
+  XentroPlatformArchitecture,
 };
 
 export default async function WorkPage() {
@@ -238,7 +233,7 @@ export default async function WorkPage() {
             Home
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="text-foreground">Proof of work</span>
+          <span className="text-foreground">Work &amp; Engineering</span>
         </div>
         <DocsTableOfContents
           toc={toc}

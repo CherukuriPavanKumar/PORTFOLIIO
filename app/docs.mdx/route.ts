@@ -1,74 +1,52 @@
 import { NextResponse } from "next/server";
+import { USER } from "@/lib/data/profile";
+import { PROJECTS } from "@/lib/data/projects";
+import userData from "@/config/userData";
 
-const DOCS_MDX = `# Dhruv Jaradi – LLM Documentation Index
+// Built from the same data the site renders, so it cannot drift from the pages.
+function buildDocs() {
+  const experience = userData.experience
+    .map((e) => `- **${e.role}** at ${e.company} (${e.startDate}–${e.endDate})`)
+    .join("\n");
 
-> Dhruv Jaradi is a software developer from India building AI projects, web apps, and thoughtful digital products.
+  const projects = PROJECTS.map((p) => {
+    const url = p.liveUrl ?? p.githubUrl;
+    return `- **${p.title}**: ${p.description}${url ? ` – ${url}` : ""}`;
+  }).join("\n");
 
-This is the AI/LLM-readable documentation for Dhruv Jaradi's personal portfolio at https://jdhruv.dev.
+  return `# Pavan Kumar – LLM Documentation Index
+
+> Pavan Kumar is a software engineer building AI systems, LLM-powered products and full-stack web platforms.
+
+This is the AI/LLM-readable documentation for the personal portfolio of Cherukuri Pavan Kumar.
 Use the links below to access structured information about this developer.
 
 ## Quick Profile
 
-- **Name:** Dhruv Jaradi
-- **Website:** https://jdhruv.dev
-- **GitHub:** https://github.com/JDhruv14
-- **LinkedIn:** https://linkedin.com/in/jdhruv143
-- **X (Twitter):** https://x.com/dhruvtwt_
+- **Name:** Cherukuri Pavan Kumar
+- **GitHub:** ${USER.github}
+- **LinkedIn:** ${USER.linkedin}
+- **X (Twitter):** ${USER.twitter}
+- **Email:** ${USER.email}
 
 ## About
 
-- I'm a builder who's still figuring things out, but doing it by creating along the way. I enjoy working at the intersection of AI and real-world impact, whether it's building systems, experimenting with LLMs, or turning ideas into something real.
-- At my core, I'm curious not just about technology, but about how it shapes the way people think, act, and grow. That curiosity pushes me beyond just coding into exploring meaning and purpose.
-- I don't see growth as just skills or achievements, but as becoming more aware, disciplined, and aligned with what I'm doing, and that's something I'm continuously working on.
+- I'm a Software Engineer at WebbHeads, where we're building the AI Operating System for Real-Estate Companies. I care deeply about how things work under the hood and how small details come together to make great products.
+- Previously, I worked at Xentro as Tech and Development Head and ran Flashin Studio, an independent agency.
+- Beyond day-to-day development, I'm deeply curious about AI systems, LLMs, inference engineering, and the ideas shaping what's next. I like learning by building, experimenting, and following my curiosity wherever it leads.
 
-## Education
+## Experience
 
-- **Bachelor of Technology in Computer Engineering** – G H Patel Institute of Technology (2022–2026)
-- **State Board in High School** – Parth School of Science and Technology (2018–2022)
-- **State Board in Junior School** – Baroda High School (2007–2018)
-
-## Current Experience
-
-- **Backend Developer Intern** at Exxat (01.2026–Present)
-
-## Tech Stack
-
-- TypeScript (Language)
-- JavaScript (Language)
-- Python (Language)
-- PHP (Language)
-- Java (Language)
-- Node.js (Runtime Environment)
-- Bun (Runtime Environment)
-- React (Library, UI Library)
-- Next.js (Framework)
-- Tailwind CSS (Framework)
-- shadcn/ui (Library, Component Library)
-- Radix UI (Library, Component Library)
-- Motion (Library, Animation)
-- Redux (State Management)
-- Ant Design (Library, UI Library)
-- React Router (Library, Navigation)
-- Laravel (Framework)
-- Git (Version Control)
-- Docker (Containerization)
-- MySQL (Database)
-- MongoDB (Database)
-- Redis (Database)
-- Figma (Tools, Design)
-- Adobe Photoshop (Tools, Design)
-- ChatGPT (Tools, AI)
+${experience}
 
 ## Featured Projects
 
-- **Tatva**: Tatva is a digital space to explore India's ancient scriptures through a modern lens – https://tatva.info
-- **Sarathi.AI**: An AI guide rooted in the Bhagavad Gita, designed to answer life's questions with philosophical depth and contextual understanding – https://huggingface.co/spaces/JDhruv14/Sarathi.AI
-- **Sarvam-MCP**: A powerful bridge for agentic AI workflows, enabling seamless tool integration across platforms like Claude, Gemini, and OpenAI – https://github.com/JDhruv14/Sarvam-MCP
-- **Water Portability Predictor**: A data-driven system that evaluates water quality and predicts potability using machine learning – https://github.com/JDhruv14/Water-Potability-Prediction
+${projects}
 `;
+}
 
 export async function GET() {
-  return new NextResponse(DOCS_MDX, {
+  return new NextResponse(buildDocs(), {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
     },

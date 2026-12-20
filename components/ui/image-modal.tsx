@@ -304,6 +304,8 @@ export default function ImageModal({ src, alt, title, className }: ImageModalPro
       src={src}
       alt={alt}
       title={title}
+      loading="lazy"
+      decoding="async"
       onLoad={() => setLoaded(true)}
       onError={() => setLoaded(true)}
       className={cn(

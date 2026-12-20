@@ -25,7 +25,7 @@ function GitHubIcon({ className }: { className?: string }) {
 
 export default function ProjectsPage() {
   return (
-    <div className="mx-auto min-h-svh md:max-w-3xl">
+    <div className="mx-auto min-h-svh md:max-w-4xl">
       <PageTopHatch />
 
       <div className="px-4 py-3">
@@ -34,36 +34,38 @@ export default function ProjectsPage() {
 
       <div className="p-4">
         <p className="font-mono text-sm text-muted-foreground">
-          Projects I’ve built along the way, shaped by curiosity, AI, and a
-          focus on building things that actually work and mean something.
+          A selection of projects exploring AI agents, generative worlds,
+          privacy, on-chain payments, and travel.
         </p>
       </div>
 
       <div className="pt-0">
         <div className="relative">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {PROJECTS.map((project) => (
+            {PROJECTS.map((project, index) => (
               <div
                 key={project.id}
                 className="p-2"
               >
                 <SpotlightCard>
-                  <img
-                    alt={project.title}
-                    width={600}
-                    height={400}
-                    decoding="async"
-                    src={project.image}
-                    className="h-52 w-full rounded-lg object-cover object-top"
-                  />
+                  {project.image && (
+                    <img
+                      alt={project.title}
+                      width={600}
+                      height={400}
+                      decoding="async"
+                      src={project.image}
+                      className="h-52 w-full rounded-lg object-cover object-top"
+                    />
+                  )}
 
                   <div className="flex items-center justify-between px-1">
                     <h2 className="text-base leading-snug font-semibold capitalize">
+                      <span className="mr-2 font-mono text-sm text-muted-foreground/70">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
                       {project.title}
                     </h2>
-                    <span className="shrink-0 text-sm text-muted-foreground">
-                      {project.date}
-                    </span>
                   </div>
 
                   <p className="px-1 text-sm text-muted-foreground">
@@ -81,28 +83,36 @@ export default function ProjectsPage() {
                     ))}
                   </div>
 
-                  <div className="mt-2 flex items-center border-t border-dashed border-border pt-2">
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full text-center text-sm text-nowrap text-muted-foreground transition-colors hover:text-foreground"
-                        style={{ borderRight: "1px dashed var(--color-border)" }}
-                      >
-                        Live link
-                      </a>
-                    )}
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      GitHub
-                      <GitHubIcon className="size-3.5" />
-                    </a>
-                  </div>
+                  {(project.liveUrl || project.githubUrl) && (
+                    <div className="mt-2 flex items-center border-t border-dashed border-border pt-2">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full text-center text-sm text-nowrap text-muted-foreground transition-colors hover:text-foreground"
+                          style={
+                            project.githubUrl
+                              ? { borderRight: "1px dashed var(--color-border)" }
+                              : undefined
+                          }
+                        >
+                          Live link
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex w-full items-center justify-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                          GitHub
+                          <GitHubIcon className="size-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </SpotlightCard>
               </div>
             ))}

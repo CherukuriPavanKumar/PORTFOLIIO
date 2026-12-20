@@ -1,55 +1,69 @@
 export interface ProjectItem {
   id: string;
   title: string;
-  date: string;
   description: string;
-  image: string;
+  image?: string;
   tags: string[];
   liveUrl?: string;
-  githubUrl: string;
+  githubUrl?: string;
 }
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "tatva",
-    title: "Tatva",
-    date: "01.2026",
+    id: "agent-vortex",
+    title: "Agent Vortex",
     description:
-      "Tatva is a digital space to explore India's ancient scriptures through a modern lens. It's built for seekers who want to read, reflect, and understand timeless wisdom without barriers.",
-    image: "/projects/tatva.png",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Shadcn UI", "Supabase"],
-    liveUrl: "https://tatva.info",
-    githubUrl: "https://github.com/JDhruv14/tatva",
+      "A personal AI operating system that turns natural-language requests into planned, risk-assessed actions. It coordinates tools across WhatsApp, Gmail, Google Calendar and browser automation, with persistent memory and human approval for sensitive operations.",
+    image: "/projects/agent-vortex.png",
+    tags: ["Python", "LangGraph", "LiteLLM", "MCP", "PostgreSQL"],
+    githubUrl: "https://github.com/CherukuriPavanKumar/Agent-Vortex",
   },
   {
-    id: "sarathi-ai",
-    title: "Sarathi.AI",
-    date: "10.2025",
+    id: "genie",
+    title: "GENIE",
     description:
-      "An AI guide rooted in the Bhagavad Gita, designed to answer life's questions with philosophical depth and contextual understanding. Fine-tuned on a custom dataset, it blends modern LLM capabilities with timeless spiritual insight.",
-    image: "/projects/sarathi.ai.png",
-    tags: ["Python", "Unsloth.AI", "Gradio"],
-    liveUrl: "https://huggingface.co/spaces/JDhruv14/Sarathi.AI",
-    githubUrl: "https://huggingface.co/JDhruv14/Qwen2.5-3B-Gita-FT",
+      "An experimental implementation of a generative world model, exploring how AI can learn from video and predict what happens next. Inspired by DeepMind's Genie, the project investigates the building blocks of interactive, generative environments.",
+    image: "/projects/genie.png",
+    tags: ["Python", "PyTorch", "Deep Learning", "World Models"],
+    githubUrl: "https://github.com/CherukuriPavanKumar/GENIE",
   },
   {
-    id: "sarvam-mcp",
-    title: "Sarvam-MCP",
-    date: "06.2025",
+    id: "swiftchain",
+    title: "SwiftChain",
     description:
-      "A powerful bridge for agentic AI workflows, enabling seamless tool integration across platforms like Claude, Gemini, and OpenAI. Built to simplify how AI systems interact, extend, and collaborate in real-world applications.",
-    image: "/projects/sarvam_mcp.png",
-    tags: ["Python", "FastMCP", "Docker"],
-    githubUrl: "https://github.com/JDhruv14/Sarvam-MCP",
+      "A blockchain-based cryptocurrency payment platform built on Ethereum. SwiftChain connects users' wallets with smart-contract-powered payment flows, bringing on-chain transactions and currency conversion into a single application.",
+    image: "/projects/swiftchain.png",
+    tags: ["Next.js", "TypeScript", "Solidity", "Ethereum", "wagmi", "viem"],
+    liveUrl: "https://swift-chain-puce.vercel.app/",
+    githubUrl: "https://github.com/CherukuriPavanKumar/SwiftChain",
   },
   {
-    id: "water-portability-predictor",
-    title: "Water Portability Predictor",
-    date: "03.2025",
+    id: "agent-kavach",
+    title: "Agent Kavach",
     description:
-      "A data-driven system that evaluates water quality and predicts potability using machine learning. It turns raw chemical data into actionable insights, showcasing the power of ML in solving real-world problems.",
-    image: "/projects/water.png",
-    tags: ["Python", "Pandas", "Scikit-learn", "Numpy", "Streamlit"],
-    githubUrl: "https://github.com/JDhruv14/Water-Potability-Prediction",
+      "A privacy-focused browser agent designed to safeguard sensitive information during automated workflows. It introduces privacy checks and safeguards that help detect and prevent sensitive-data exposure while agents interact with the browser.",
+    image: "/projects/agent-kavach.png",
+    tags: ["AI Agents", "Privacy", "Browser Automation", "Chrome Extension"],
+    githubUrl: "https://github.com/CherukuriPavanKumar/agent-privacy",
+  },
+  {
+    id: "agent-astra",
+    title: "Agent Astra",
+    description:
+      "A multi-agent AI platform that stress-tests startup ideas through five specialist agents, followed by validation, report synthesis, and a Bull/Bear/Realist debate. It streams the analysis live to an interactive dashboard, producing a GO/NO-GO assessment, competitor map, and go-to-market strategy.",
+    image: "/projects/agent-astra.png",
+    tags: ["Python", "FastAPI", "Next.js", "Multi-Agent Systems", "LLMs", "SSE"],
+    liveUrl: "https://agent-astra-beige.vercel.app/",
+    githubUrl: "https://github.com/CherukuriPavanKumar/AgentAstra",
+  },
+  {
+    id: "tripspark",
+    title: "TripSpark",
+    description:
+      "A travel booking platform inspired by Airbnb, designed to make discovering stays and booking accommodations straightforward. It brings property listings, travel discovery, and booking workflows together in one application.",
+    image: "/projects/tripspark.png",
+    tags: ["MERN Stack"],
+    liveUrl: "https://tripspark.onrender.com/listings",
+    githubUrl: "https://github.com/CherukuriPavanKumar/TripSpark",
   },
 ];

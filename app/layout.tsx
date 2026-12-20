@@ -11,13 +11,30 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
+const SITE_DESCRIPTION =
+  "Pavan Kumar is a software engineer building AI systems, LLM-powered products and full-stack web platforms.";
+
 export const metadata: Metadata = {
   title: {
-    default: "Software Developer — AI & Web Projects",
-    template: "%s · Dhruv Jaradi",
+    default: "Pavan Kumar — Software Engineer",
+    template: "%s · Pavan Kumar",
   },
-  description:
-    "Dhruv Jaradi is a software developer from India building AI projects, web apps, and thoughtful digital products.",
+  description: SITE_DESCRIPTION,
+  applicationName: "Pavan Kumar",
+  authors: [{ name: "Cherukuri Pavan Kumar", url: "https://github.com/CherukuriPavanKumar" }],
+  creator: "Cherukuri Pavan Kumar",
+  openGraph: {
+    type: "website",
+    siteName: "Pavan Kumar",
+    title: "Pavan Kumar — Software Engineer",
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary",
+    title: "Pavan Kumar — Software Engineer",
+    description: SITE_DESCRIPTION,
+    creator: "@PavanKu13960668",
+  },
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },

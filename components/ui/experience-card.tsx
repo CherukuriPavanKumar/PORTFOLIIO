@@ -7,8 +7,6 @@ import { Building2 } from "lucide-react";
 import {
   ArrowUpRightIcon,
   FlashinStudioIcon,
-  SnipeIcon,
-  UnoloIcon,
   WebbHeadsIcon,
   XentroIcon,
 } from "@/components/icons";
@@ -29,18 +27,10 @@ const logoClass = "size-11 rounded-lg border object-cover sm:size-12";
 
 const iconMap: Record<string, React.ReactNode> = {
   WebbHeads: <WebbHeadsIcon className={`${logoClass} bg-black`} />,
-  Keychain: <WebbHeadsIcon className={`${logoClass} bg-black`} />,
   "Flashin-Studio": (
     <FlashinStudioIcon className={`${logoClass} bg-black`} />
   ),
   Xentro: <XentroIcon className={logoClass} />,
-  "Induced AI": <XentroIcon className={logoClass} />,
-  Unolo: (
-    <UnoloIcon className="size-11 rounded-lg border bg-muted/50 p-2 backdrop-blur-2xl sm:size-12" />
-  ),
-  Snipe: (
-    <SnipeIcon className="size-11 rounded-lg border bg-[#25224D] sm:size-12" />
-  ),
 };
 
 const getIcon = (companyName: string): React.ReactNode => {
@@ -75,25 +65,6 @@ const ExperienceCard = ({
     setIsOpen(!isOpen);
   };
 
-  // ponytail: one phrase gets a link; a markup format if more lines need them
-  const withInternalToolLink = (line: string) => {
-    const phrase = "Keychain's internal AI";
-    const at = line.indexOf(phrase);
-    if (at === -1) return line;
-    return (
-      <>
-        {line.slice(0, at)}
-        <Link
-          href="/internal-tool"
-          className="border-b border-dashed border-foreground/60 text-foreground hover:text-primary transition-colors"
-        >
-          {phrase}
-        </Link>
-        {line.slice(at + phrase.length)}
-      </>
-    );
-  };
-
   const renderDescriptionLine = (line: string) => {
     return line.split(/(\*\*.+?\*\*)/g).map((part, index) => {
       if (part.startsWith("**") && part.endsWith("**")) {
@@ -103,9 +74,7 @@ const ExperienceCard = ({
       }
 
       return (
-        <Fragment key={`exp-part-${index}`}>
-          {withInternalToolLink(part)}
-        </Fragment>
+        <Fragment key={`exp-part-${index}`}>{part}</Fragment>
       );
     });
   };

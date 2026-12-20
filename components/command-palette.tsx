@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "@/components/theme-provider";
-import { DjMarkSvg } from "@/components/layout-primitives";
+import { PkMarkSvg } from "@/components/layout-primitives";
 import { SITE_URL } from "@/lib/data/profile";
 import { cn } from "@/lib/utils";
 
@@ -124,7 +124,8 @@ export function CommandPalette() {
 
   const items: CommandItemDef[] = useMemo(() => {
     const buildPrompt = (q: string) => {
-      const base = `Read ${SITE_URL}/docs.mdx for full context, I want to ask questions about Dhruv Jaradi. `;
+      const origin = SITE_URL || window.location.origin;
+      const base = `Read ${origin}/docs.mdx for full context, I want to ask questions about Pavan Kumar. `;
       return encodeURIComponent(q.trim() ? `${base}Question: ${q.trim()}` : base);
     };
 
@@ -216,33 +217,8 @@ export function CommandPalette() {
         label: "Home",
         keywords: ["home", "index", "profile"],
         kind: "page",
-        icon: <DjMarkSvg className="size-4" />,
+        icon: <PkMarkSvg className="size-4" />,
         onSelect: () => navigateTo("/"),
-      },
-      {
-        id: "nav-blog",
-        group: "Navigation",
-        label: "Blogs",
-        keywords: ["blogs", "articles", "writing", "posts"],
-        kind: "page",
-        icon: (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="size-4"
-            aria-hidden="true"
-          >
-            <path d="M4 11a9 9 0 0 1 9 9" />
-            <path d="M4 4a16 16 0 0 1 16 16" />
-            <circle cx="5" cy="19" r="1" />
-          </svg>
-        ),
-        onSelect: () => navigateTo("/blog"),
       },
       {
         id: "nav-projects",
@@ -270,10 +246,10 @@ export function CommandPalette() {
         onSelect: () => navigateTo("/projects"),
       },
       {
-        id: "nav-books",
+        id: "nav-hobbies",
         group: "Navigation",
-        label: "Books",
-        keywords: ["books", "reading", "library"],
+        label: "Hobbies",
+        keywords: ["hobbies", "boxing", "guitar", "swimming", "badminton", "gaming"],
         kind: "page",
         icon: (
           <svg
@@ -287,39 +263,14 @@ export function CommandPalette() {
             className="size-4"
             aria-hidden="true"
           >
-            <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
-            <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
-            <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+            <line x1="6" x2="10" y1="11" y2="11" />
+            <line x1="8" x2="8" y1="9" y2="13" />
+            <line x1="15" x2="15.01" y1="12" y2="12" />
+            <line x1="18" x2="18.01" y1="10" y2="10" />
+            <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.885 7.965A2.5 2.5 0 0 0 4.3 19.5c.72 0 1.4-.31 1.86-.86L8.5 16h7l2.34 2.64c.46.55 1.14.86 1.86.86a2.5 2.5 0 0 0 2.483-2.945l-.885-7.965A4 4 0 0 0 17.32 5z" />
           </svg>
         ),
-        onSelect: () => navigateTo("/books"),
-      },
-      {
-        id: "nav-movies",
-        group: "Navigation",
-        label: "Favourites",
-        keywords: ["favourites", "movies", "series", "anime"],
-        kind: "page",
-        icon: (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="size-4"
-            aria-hidden="true"
-          >
-            <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-            <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-            <path d="M10 9H8" />
-            <path d="M16 13H8" />
-            <path d="M16 17H8" />
-          </svg>
-        ),
-        onSelect: () => navigateTo("/movies"),
+        onSelect: () => navigateTo("/hobbies"),
       },
       {
         id: "feat-theme",
@@ -609,7 +560,7 @@ export function CommandPalette() {
 
               <div className="flex h-10" />
               <div className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-between gap-2 border-t bg-zinc-100/30 px-4 text-xs font-medium dark:bg-zinc-800/30">
-                <DjMarkSvg className="size-5 text-muted-foreground" />
+                <PkMarkSvg className="size-5 text-muted-foreground" />
                 <div className="flex shrink-0 items-center gap-2">
                   <span>{actionLabel}</span>
                   <kbd className={cn(KBD_CLS, "w-fit min-w-6")}>

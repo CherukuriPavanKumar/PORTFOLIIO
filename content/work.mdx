@@ -1,117 +1,155 @@
 ---
-title: "Proof of work"
-description: "A comprehensive overview of my professional journey and experiences"
+title: "Work & Engineering"
+description: "Selected systems and engineering work across WebbHeads, Xentro, and Flashin Studio."
 ---
 
-> I do my best work in flow, when given complex technical challenges that stretch my skills. My strength is taking messy, complicated things and making them simple and clean through iteration and learning.
->
-> <FlowChart />
+# Work & Engineering
 
-<RoleHeading title="Software Engineer at Keychain" date="Sep 2025 - Present" />
+A collection of systems I've architected, products I've developed, and engineering problems I've worked on.
 
-Keychain is an ERP for food & beverage manufacturers. I work on the internal AI agent platform and ship features across the frontend and the ERP data layer. I also run frontend releases and I'm on call, so performance work and production incidents are as much the job as the roadmap is.
+WebbHeads · Xentro · Flashin Studio
 
-**The internal AI platform.** [Keychain's internal AI](/internal-tool) agent answers questions about our customers using sales calls, the CRM, email and our data warehouse. It also runs workflows that act on what they find, like a daily brief for each sales rep. Most of the work is deciding what the agent is allowed to see and do, and for whom.
+> **Mock-data note:** Screenshots on this page use mock or demo data. Real customer and user information cannot be published, so names, contact details, listings, and dashboard values shown in the interfaces are illustrative. Reported outcomes are stated separately in the case-study text.
 
-- Built access control: each person only sees the data they're allowed to, can ask for more from their profile, and admins approve it in one place.
-- Let people build their own workflows from SQL queries, AI steps and small bits of code. A workflow only sees what its owner can see, and its queries are checked before it can be turned on.
-- Built a chat where you describe a workflow in plain English and the agent builds or changes it for you.
-- Built a web search step that text on a web page can't take over, with a daily spending limit on every search and AI call.
-- Workflows can now make files (spreadsheets, PDFs, Word docs, slides), share report pages, send Slack messages with buttons and send email from the owner's own inbox. Docs they make can be edited, with full version history.
-- Built a daily meeting digest for sales reps, with a pre-call brief from the CRM and buttons to mark each meeting as held, no-show or rescheduled.
-- Fixed the safety checks that decide who a workflow may message, and added a scored test set for the AI that reviews every change.
-- Redesigned the whole UI on a shared component library, with live progress while a workflow runs and Cmd+K search.
+<RoleHeading title="01 — WebbHeads" id="full-stack-developer-at-webbheads" />
 
-211 PRs (167 merged, 44 open), +138.7K/-16.3K lines of code.
+**Full Stack Developer Intern**
 
-#### Top 2 Contributor to the internal AI platform
+Across 14 client projects, I architected approximately 80%, translating business requirements into production systems and owning stack, schema, and infrastructure decisions across Next.js, PostgreSQL, Supabase, Neon, AWS, and Cloudflare.
 
-![The internal AI platform contributions - 972 commits, 168,192 additions, 25,292 deletions](/experience/lokendra-galaxy-contr.webp)
+### A. Veridica Publications
 
-<GalaxyFlow />
+**Journal Publishing System · Open Journal Systems (OJS)**
 
-#### What the team said
+Built and owned Veridica Publications' journal publishing platform end to end: architecture, custom plugins and theming, editorial workflows (6 modules, 4 workflows, 5 integrations), serving 8 journals and 450+ submissions.
+
+<VeridicaPublishingArchitecture />
 
 <ScreenshotGrid>
 
-![Slack: "very good work this week! Don't know how you are managing doing Galaxy, operator mode refactor and on call in parallel", and a reply: "He's a superstar, kudos. He is raising PRs and changes faster than I can read"](/experience/galaxy-praise-week.webp)
+![Veridica Publications journal discovery landing page](/work-imgs/veridica_landing.png)
 
-![Slack: "great work!" and "This is extremely powerful we have built."](/experience/galaxy-praise-demo.webp)
+![Veridica OJS editorial dashboard showing mock submission and author data](/work-imgs/veridica_editorial.png)
 
-![Slack: sales asks for the new Galaxy to go live before the evening sales meeting, and hears "the next version of Galaxy is quite amazing" and "Galaxy is really amazing already"](/experience/galaxy-praise-live.webp)
+![Veridica OJS superadmin dashboard showing illustrative mock metrics](/work-imgs/veridica_superadmin.png)
 
 </ScreenshotGrid>
 
-**AI extraction.** I built Customer AI extraction - the shared platform data layer plus the review, approval and bulk error-resolution UI - and fixed false DUPLICATE flagging in document ingestion, load-tested against a 4,500-row customer file.
+The editorial and administration screenshots show mock records and metrics; they illustrate the interfaces, not live journal, submission, or production data. The supplied architecture image lists OJS-supported providers, but does not confirm deployment-specific configuration, so the diagram omits provider names.
 
-<ExtractionPipeline />
+### B. Real Estate Systems
 
-**Splitting the monolith.** I migrated operator-mode, workflow and production routes out of the monolithic dashboard app into a standalone Next.js app - 34 commits, new route groups, dashboard kept as a rollback target. CI build times went from 16-18 minutes down to 7-9.
+**CRM · Property Management · Business Intelligence**
 
-<MonolithSplit />
+Shipped 4 CRM and property-management platforms covering property lifecycle, lead pipelines, interaction tracking, verified lead delivery, channel-partner management, and attribution dashboards linking ad spend to leads and conversions. The systems handled 3,200+ leads per month and contributed to a 22% lower cost per lead.
 
-**Root-cause work.** Traced 119 of 326 sales orders with null address foreign keys back to a single ERP migration batch. Bounded 11 vendor billing-address overwrites to one integration window using Postgres audit tables. Fixed multi-page dispatch PDFs rendering overlapping text, work-order quantities silently zeroed by 2-decimal rounding, and delivery dates shifting a day because date-only values were stored as epoch timestamps.
+<ScreenshotGrid>
 
-<IncidentTrace />
+![WebbHeads CRM lead-management screen with mock contact data](/work-imgs/webbheads_crm1.png)
 
-**Owning releases.** I run frontend releases end to end: sequencing dependent FE/BE merges across three services, resolving release-branch conflicts, verifying on production and writing the release notes. The largest shipped 10 features and fixes in a single release with zero rollbacks.
+![WebbHeads property-inventory screen with mock listings](/work-imgs/webheads_crm2.png)
 
-**The demo platform.** I own the sales demo environments: provisioning went from a full engineering day to under 30 minutes, I re-synced environments that had drifted ~2 months behind production, and caught a 40s+ Start Production regression by benchmarking accounts before it reached a live customer call.
+![WebbHeads analytics dashboard with mock chart data](/work-imgs/crm_analytics.png)
 
-<TechStack items="MCP, Claude Code, Next.js, TypeScript, Tailwind CSS, Zustand, React Query, PostgreSQL, Trino, Metabase, Sentry, PostHog" />
+</ScreenshotGrid>
 
-<GitHubGraph username="lokendra-keychain" profileSrc="/experience/lokendra-keychain-gh.webp" scrollFade />
+The CRM, inventory, and analytics screenshots use mock data. Real customer records and live dashboard data cannot be published.
 
-#### Top 6 Contributor to webapp-monorepo
+### C. Conversational AI
 
-![webapp-monorepo contributions - 336 commits, 288,997 additions, 70,798 deletions](/experience/lokendra-keychain-contr.png)
+**RAG · WhatsApp Agents · AI Automation**
 
-<LinesBG />
+Deployed LLM-powered systems for 5 companies, including WhatsApp conversational agents, RAG assistants, property chatbots, and automated lead scoring. They cut response time from 45 minutes to under 10 seconds and automated 70% of lead qualification.
 
-<RoleHeading title="Frontend Engineer at Induced AI" date="Apr 2025 - Sep 2025" />
+### D. Gaussian Splatting
 
-Worked as a Frontend Engineer at Induced AI, where I built user interfaces for multiple projects that solve real-world problems using AI and AI agents.
+**360° Property Walkthrough**
 
-#### Top 2 Contributor to the Venus Codebase
+Engineered a virtual property walkthrough pipeline from capture and reconstruction through training and a web viewer. Embedded the walkthroughs in live real-estate listings for 25+ properties, reaching 60 fps with a 2.1-second load time.
 
-![Venus Codebase](/experience/venus.png)
+<GaussianSplatPipeline />
 
-I have ownership of multiple Induced projects:
+The diagram follows the supplied end-to-end workflow map. Trainer, compression, and viewer options are shown as alternatives rather than a single required implementation.
 
-- **Induced Docs** - A unified doc system using MDX, OpenAPI, with a live API playground over 50+ endpoints
-- **Induced Admin** - Administrative dashboard for developers to manage users and projects
-- **Rexair Academy** - Educational platform and learning management system
-- **Insure Gather** - Extracts fields from driving licences, Emirates IDs and vehicle documents to auto-fill insurance portals via iframe, cutting per-policy entry from 1-2 hours to under 2 minutes
-- **Validex** - A rule-based document validation engine with configurable compliance presets, validating 2,000+ documents at 94% accuracy
+<iframe
+  src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7471939985789620225?compact=1"
+  title="Gaussian Splatting project video on LinkedIn"
+  width="504"
+  height="399"
+  frameBorder={0}
+  allowFullScreen
+  className="my-6 block w-full"
+/>
 
-![Venus Codebase](/experience/induced-ai.png)
-My work at Induced is considered highly valuable, and I majorly work on the frontend aspects of these projects, ensuring seamless user experiences across complex, multi-agent systems.
+### E. Additional Client Work
 
-<TechStack items="Next.js, Tailwind CSS, Zustand, React Query" />
+Built property lead-acquisition workflows integrating Google Maps, CRM capture, and WhatsApp automation; delivered 12 Next.js landing pages with 96+ Lighthouse Performance scores and an 18% increase in lead conversion.
 
-<LinesBG />
+<ScreenshotGrid>
 
-<RoleHeading title="SDE Intern at Unolo" date="Feb 2025 - Apr 2025" />
+![WebbHeads real-estate landing page](/work-imgs/webbheads1.png)
 
-During my internship at Unolo, I gained valuable hands-on experience in software development and contributed to Unolo panel dashboard projects. My responsibilities included:
+![WebbHeads real-estate editorial page](/work-imgs/webbheads2.png)
 
-- Delivered custom fields for employee management end to end, adopted by 4+ client organisations (50-1,000 employees each) to define their own employee schema without engineering involvement
-- Shipped automated punch-out detection and attendance timeline visualization, eliminating manual attendance entry in favour of fully digital tracking
-- Added confirmation dialogs, filters and permission attributes on destructive actions
+![WebbHeads property-listings interface](/work-imgs/webbheads3.png)
 
-<TechStack items="Next.js, Redux, MUI, Tailwind CSS, GraphQL, Git, GitHub" />
+</ScreenshotGrid>
 
-<LinesBG />
+<TechStack items="Next.js, TypeScript, PostgreSQL, Supabase, Neon, AWS, Cloudflare, Google Maps, WhatsApp, OJS, RAG, Gaussian Splatting" />
 
-Throughout my career, I've worked on various projects that have helped me grow as a developer and designer:
+<HatchSeparator />
 
-- **STASHR**: A bookmark organization tool built with Next.js and MongoDB
-- **MEET-BOT**: Real-time meeting transcription service using Node.js and WebSocket
-- **ANUBHAV**: Web platform for college placement resources and interview experiences, used by 200+ students
-- **PIXA/UI**: Curated collection of versatile Next.js components
+<RoleHeading title="02 — Xentro" id="tech-and-development-head-at-xentro" />
 
-<LinesBG />
+**Tech and Development Head**
+
+### Networking & Entrepreneurship Platform
+
+Architected a service-oriented platform around a strict trust boundary: Go/Gin as the sole public API and Django as the single business-logic authority, ensuring identical rules across web and mobile clients for 1,200+ users at 99.8% uptime.
+
+- Centralized validation and authorization in Django, removing approximately 40% of duplicated client-side logic (about 1,800 lines across Next.js and mobile) and preventing cross-service drift across 35+ shared endpoints.
+- Designed RBAC for 4 role tiers (student, mentor, investor, admin) and a single audited write path across 25+ state mutations, with 100% audit logging.
+- Engineered Razorpay payment workflows with idempotent webhook handling, HMAC-SHA256 signature verification, and automated reconciliation across 600+ transactions and ₹3.6L+ in volume. Payment inconsistencies fell by about 90%, from approximately 5% to under 0.5% of attempts.
+- Optimized read-heavy dashboard endpoints with Redis caching and query aggregation, improving response times by 30–45% (flagship feed p95: 580 ms to 340 ms).
+- Led 5 engineers across web (2), mobile (1), and backend (2), owning sprint scoping, API contracts, and PR reviews to ship the production v1 launch in 14 weeks across 3 repositories.
+
+**One source of truth. One public API. Zero frontend business logic.**
+
+<XentroPlatformArchitecture />
+
+The supplied blueprint labels the mobile client as “React Native / Flutter.” The source materials do not resolve that discrepancy, so this page refers to it simply as the mobile app.
+
+<TechStack items="Next.js, Go/Gin, Django, PostgreSQL, Redis, Firebase RTDB, gRPC, Razorpay, Mobile App" />
+
+<HatchSeparator />
+
+<RoleHeading title="03 — Flashin Studio" id="co-founder-at-flashin-studio" />
+
+**Founder**
+
+- Founded and operated a client-focused web agency, generating ₹1.5 lakh in revenue through the delivery of 6 client web applications.
+- Built and shipped 6 production web applications using Next.js, TypeScript, and Tailwind CSS, translating Figma designs into responsive, production-ready interfaces.
+- Optimized legacy client applications through image optimization, lazy loading, and server-side rendering, improving mobile Lighthouse scores from the 50s to 90+ and reducing LCP from 3.9 seconds to 1.7 seconds.
+- Designed PostgreSQL schemas and REST APIs using Supabase and Node.js for role-based access, lead pipelines, and admin dashboards; reduced median query latency from 420 ms to under 120 ms through indexing and caching.
+- Integrated lead-acquisition workflows across inquiry forms, Google Maps, CRM webhooks, and WhatsApp automation for 4 client businesses handling 500+ monthly inquiries.
+- Built a reusable Next.js starter and CI/CD pipeline using GitHub Actions, Vercel, and Cloudflare, reducing project setup time from approximately 5 days to 2; introduced staging-first releases and Playwright smoke tests to catch regressions before production.
+
+<ScreenshotGrid>
+
+![Moto Customs client website delivered through Flashin Studio](/work-imgs/flashin1.jpeg)
+
+![Barrel 37 client website delivered through Flashin Studio](/work-imgs/flashin2.jpeg)
+
+![Client inventory-management interface delivered through Flashin Studio; records are mock data](/work-imgs/flashin3.jpeg)
+
+</ScreenshotGrid>
+
+<TechStack items="Next.js, TypeScript, Tailwind CSS, PostgreSQL, Supabase, Node.js, GitHub Actions, Vercel, Cloudflare, Playwright" />
 
 ## Let's Connect
 
-If you're interested in learning more about my experience or discussing potential opportunities, feel free to reach out! I'm always excited to talk about technology, design, and the projects I'm working on.
+<div className="mb-4 mt-2 leading-relaxed text-muted-foreground/80">
+  If you're building something meaningful, I'd love to hear about it and explore how we might work together.
+</div>
+
+<ConnectSection />

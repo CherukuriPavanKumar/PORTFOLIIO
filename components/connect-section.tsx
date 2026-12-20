@@ -15,10 +15,12 @@ function HoverPreview({
   content,
   children,
   padded = false,
+  enabled = true,
 }: {
   content: React.ReactNode;
   children: React.ReactNode;
   padded?: boolean;
+  enabled?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState({ x: 0, y: 0 });
@@ -54,6 +56,8 @@ function HoverPreview({
 
     setPos({ x, y });
   }, []);
+
+  if (!enabled) return <>{children}</>;
 
   return (
     <div
@@ -94,16 +98,27 @@ const ICON_CLASS = "size-[14px] shrink-0 text-neutral-800 dark:text-white/80";
 const LABEL_CLASS =
   "text-xs font-medium leading-none text-neutral-800 dark:text-white/80";
 
-export function ConnectSection() {
+export function ConnectSection({
+  showTitle = true,
+  compact = false,
+  showPreviews = true,
+}: {
+  showTitle?: boolean;
+  compact?: boolean;
+  showPreviews?: boolean;
+}) {
   return (
     <div>
       <Panel id="connect">
-        <PanelHeader>
-          <PanelTitle>Connect</PanelTitle>
-        </PanelHeader>
-        <PanelBody>
+        {showTitle && (
+          <PanelHeader>
+            <PanelTitle>Connect</PanelTitle>
+          </PanelHeader>
+        )}
+        <PanelBody className={compact ? "px-0 py-1" : undefined}>
           <div className="flex flex-wrap items-center gap-2.5 overflow-visible sm:gap-3">
             <HoverPreview
+              enabled={showPreviews}
               content={
                 <Image
                   src="/github1.png"
@@ -137,6 +152,7 @@ export function ConnectSection() {
             </HoverPreview>
 
             <HoverPreview
+              enabled={showPreviews}
               content={
                 <Image
                   src="/linkedin.png"
@@ -169,7 +185,7 @@ export function ConnectSection() {
               </a>
             </HoverPreview>
 
-            <HoverPreview content={USER.email} padded>
+            <HoverPreview content={USER.email} padded enabled={showPreviews}>
               <a
                 className="touch-manipulation active:opacity-75"
                 href={`mailto:${USER.email}`}
@@ -192,7 +208,7 @@ export function ConnectSection() {
               </a>
             </HoverPreview>
 
-            <HoverPreview content="View my resume" padded>
+            <HoverPreview content="View my resume" padded enabled={showPreviews}>
               <a
                 className="touch-manipulation active:opacity-75"
                 href={USER.resume}

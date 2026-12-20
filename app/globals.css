@@ -229,6 +229,12 @@
   margin: 0;
 }
 
+@media (min-width: 48rem) {
+  main:has([data-home-page]) + footer [data-footer-width] {
+    max-width: 48rem;
+  }
+}
+
 /* View Transitions theme wipe */
 ::view-transition-group(root) {
   animation-timing-function: cubic-bezier(0.85, 0, 0.15, 1);
@@ -449,50 +455,6 @@
   85% {
     opacity: 1;
   }
-}
-
-/* Spotify equalizer & pulse */
-@keyframes eq-bar {
-
-  0%,
-  100% {
-    transform: scaleY(0.25);
-  }
-
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-.animate-eq1 {
-  animation: 0.9s ease-in-out infinite eq-bar;
-  transform-origin: bottom;
-}
-
-.animate-eq2 {
-  animation: 0.9s ease-in-out 0.18s infinite eq-bar;
-  transform-origin: bottom;
-}
-
-.animate-eq3 {
-  animation: 0.9s ease-in-out 0.36s infinite eq-bar;
-  transform-origin: bottom;
-}
-
-@keyframes spotify-pulse {
-
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 lab(70.5521% -66.5148 45.8074 / 0.3);
-  }
-
-  50% {
-    box-shadow: 0 0 0 6px lab(0% 0 0 / 0);
-  }
-}
-
-.animate-spotify-pulse {
-  animation: 2s ease-in-out infinite spotify-pulse;
 }
 
 @keyframes marquee {

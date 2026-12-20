@@ -1,15 +1,28 @@
+"use client";
+
 import React from "react";
+import { usePathname } from "next/navigation";
 import { DotPatternBanner } from "@/components/layout-primitives";
 import { PixelCat } from "@/components/pixel-cat";
+import { cn } from "@/lib/utils";
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  const contentWidth = pathname === "/" ? "md:max-w-3xl" : "md:max-w-4xl";
+
   return (
     <footer className="max-w-screen overflow-x-hidden px-2">
-      <div className="relative mx-auto border-t border-edge/60 pt-0.5 md:max-w-3xl">
+      <div
+        data-footer-width
+        className={cn(
+          "relative mx-auto border-t border-edge/60 pt-0.5",
+          contentWidth
+        )}
+      >
         <div className="flex items-center justify-between px-4 py-1.5">
           <div className="mt-2 flex flex-col gap-0.5 leading-none">
             <span className="font-mono text-[12px] text-muted-foreground">
-              © 2026 JDhruv14
+              © 2026 Pavan Kumar
             </span>
             <span className="font-mono text-[12px] text-muted-foreground">
               Built with love, LLMs and Coffee
@@ -21,7 +34,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="mx-auto md:max-w-3xl">
+      <div data-footer-width className={cn("mx-auto", contentWidth)}>
         <DotPatternBanner />
       </div>
 

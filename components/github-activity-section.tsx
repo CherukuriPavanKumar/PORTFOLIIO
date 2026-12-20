@@ -69,12 +69,12 @@ export function GitHubActivitySection() {
   }, []);
 
   const commitStatus = commitCountFailed
-    ? "Couldn't load today's commits"
+    ? "Couldn't load today's contributions"
     : commitCount === null
-      ? "Loading today's commits…"
+      ? "Loading today's contributions…"
       : commitCount === 0
-        ? "Didn't commit anything today"
-        : `${commitCount} commit${commitCount === 1 ? "" : "s"} today`;
+        ? "No contributions yet today"
+        : `${commitCount} contribution${commitCount === 1 ? "" : "s"} today`;
 
   return (
     <Panel>
