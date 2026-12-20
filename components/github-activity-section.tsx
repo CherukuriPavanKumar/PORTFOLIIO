@@ -78,7 +78,7 @@ export function GitHubActivitySection() {
 
   return (
     <Panel>
-      <PanelHeader>
+      <PanelHeader className="pt-6 pb-2">
         <PanelTitle>GitHub Activity</PanelTitle>
       </PanelHeader>
       <div className="flex justify-end px-4 pt-3">

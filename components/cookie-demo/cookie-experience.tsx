@@ -202,8 +202,8 @@ export function CookieExperience() {
 
   return (
     <Panel id="no-cookie" className={styles.root} aria-labelledby="no-cookie-title">
-      <PanelHeader>
-        <PanelTitle id="no-cookie-title">I Didn&apos;t Set a Cookie</PanelTitle>
+      <PanelHeader className="pt-6 pb-2">
+        <PanelTitle id="no-cookie-title">What I know about you?</PanelTitle>
       </PanelHeader>
 
       <div className="px-4 pt-3 pb-5">

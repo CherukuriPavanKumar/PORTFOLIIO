@@ -4,19 +4,13 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { USER } from "@/lib/data/profile";
 import { playClickSound } from "@/lib/sound";
 
-export function ProfileHeader({
-  initialVisitorCount = USER.initialVisitorCount,
-}: {
-  initialVisitorCount?: number;
-}) {
+export function ProfileHeader() {
   const [altPfp, setAltPfp] = useState(false);
   const [glitching, setGlitching] = useState(false);
   const [taglineIdx, setTaglineIdx] = useState(0);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [pfpTooltip, setPfpTooltip] = useState(false);
-  const [visitorCount, setVisitorCount] = useState<number | null>(
-    initialVisitorCount
-  );
+  const [visitorCount, setVisitorCount] = useState<number | null>(null);
   const timersRef = useRef<number[]>([]);
   const lockingRef = useRef(false);
 
@@ -34,7 +28,7 @@ export function ProfileHeader({
           }
         }
       } catch {
-        // Keep initial count
+        // Leave the placeholder in place
       }
     };
 
@@ -95,7 +89,7 @@ export function ProfileHeader({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [previewOpen]);
 
-  const currentSrc = altPfp ? "/pfp2.png" : "/pfp1.png";
+  const currentSrc = altPfp ? "/pfp2.jpeg" : "/pfp1.png";
   const currentTagline = USER.taglines[taglineIdx];
 
   return (
@@ -125,6 +119,11 @@ export function ProfileHeader({
                   alt={`${USER.displayName}'s avatar`}
                   src={currentSrc}
                   className="select-none rounded-[8px] object-cover absolute inset-0 h-full w-full"
+                  style={
+                    altPfp
+                      ? undefined
+                      : { transform: "scale(1.2)", transformOrigin: "50% 30%" }
+                  }
                 />
               </div>
             </div>

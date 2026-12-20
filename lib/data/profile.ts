@@ -11,7 +11,6 @@ export const USER = {
   twitter: "https://x.com/PavanKu13960668",
   linkedin: "https://www.linkedin.com/in/cherukuripavankumar369/",
   resume: "/resume/general-resume.pdf",
-  initialVisitorCount: 27044,
 };
 
 export const QUOTE = {
