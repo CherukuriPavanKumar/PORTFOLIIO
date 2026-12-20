@@ -716,112 +716,72 @@ function destroyFbo(gl: WebGL2RenderingContext, fbo: FBO | null) {
 }
 
 // ---------------------------------------------------------------------------
-// Comet / shooting-star Canvas 2D engine ported from Vittesh chunk 7569
+// Comets: point masses moving under the black hole's gravity
 // ---------------------------------------------------------------------------
 
 interface Comet {
-  duration: number;
   x: number;
   y: number;
-  cx: number;
-  cy: number;
-  ex: number;
-  ey: number;
-  clock: number;
-  lastNow: number;
-  hx?: number;
-  hy?: number;
-  hr?: number;
-  hrMul?: number;
-  spin?: number;
-  absorbT?: number;
-}
-
-function quadPoint(c: Comet, t: number) {
-  const u = 1 - t;
-  return {
-    x: u * u * c.x + 2 * u * t * c.cx + t * t * c.ex,
-    y: u * u * c.y + 2 * u * t * c.cy + t * t * c.ey,
+  vx: number;
+  vy: number;
+  age: number;
+  /** Recent positions, newest last, with the time they were recorded. */
+  trail: { x: number; y: number; t: number }[];
+  /** Set once the hole has captured it: it spirals in from here. */
+  fall?: {
+    r0: number;
+    angle: number;
+    spin: number;
+    /** Angular momentum per unit mass at capture, so the spin carries over. */
+    l: number;
+    /** Shape of the inward fall, matched to the speed it arrived with. */
+    power: number;
+    t: number;
+    duration: number;
   };
 }
 
-function cometDist(c: Comet, t: number) {
-  if (c.hx == null || c.hy == null) return Infinity;
-  const p = quadPoint(c, t);
-  return Math.hypot(p.x - c.hx, p.y - c.hy);
+interface Glint {
+  x: number;
+  y: number;
+  age: number;
 }
 
-function computeAbsorbT(c: Comet): number | undefined {
-  if (c.hx == null || c.hy == null || c.hr == null) return undefined;
-  const r = c.hr;
-  if (cometDist(c, 0) < r) return 0;
-  for (let i = 1; i <= 80; i++) {
-    const t = i / 80;
-    if (cometDist(c, t) < r) {
-      let a = (i - 1) / 80;
-      let b = t;
-      for (let k = 0; k < 8; k++) {
-        const m = 0.5 * (a + b);
-        if (cometDist(c, m) < r) b = m;
-        else a = m;
-      }
-      return b;
-    }
+/** Seconds of history drawn as the tail. Faster comets get longer tails. */
+const COMET_TAIL_SECONDS = 0.42;
+/** Gravity in units of R·v²: how hard a pass bends, independent of size. */
+const COMET_GRAVITY = 0.55;
+/** Within this many horizon radii, a comet whose orbit dips below the
+ * capture radius is caught and spirals in. */
+const COMET_CAPTURE_ZONE = 1.7;
+const COMET_CAPTURE_PERIAPSIS = 1.25;
+
+/**
+ * Mirror of the composite shader's lens: how far (in height-normalised screen
+ * units) a pixel at distance `d` from the hole samples towards the centre.
+ */
+function lensPull(d: number, strength: number, radius: number, scale: number) {
+  const x = d / Math.max(scale, 0.01);
+  let amt = Math.min(0.7, strength / (x * x + 0.003));
+  const t = Math.min(1, Math.max(0, (x - radius) / (radius * 0.3 - radius)));
+  amt *= t * t * (3 - 2 * t);
+  return amt * scale;
+}
+
+/** Radius on screen at which the lensed view first reaches the black core. */
+function visibleHoleRadius(coreR: number, strength: number, radius: number, scale: number) {
+  let lo = coreR;
+  let hi = coreR * 4;
+  for (let i = 0; i < 22; i++) {
+    const mid = 0.5 * (lo + hi);
+    if (mid - lensPull(mid, strength, radius, scale) < coreR) lo = mid;
+    else hi = mid;
   }
-  return undefined;
-}
-
-function deflectCometPoint(c: Comet, t: number) {
-  const p = quadPoint(c, t);
-  if (c.hx == null || c.hy == null || c.hr == null || c.absorbT != null) return p;
-  const dx = p.x - c.hx;
-  const dy = p.y - c.hy;
-  const dist = Math.hypot(dx, dy);
-  const outer = 2.2 * c.hr;
-  if (dist >= outer || dist <= c.hr) return p;
-  const u = Math.max(0, 1 - dist / outer);
-  const push = 0.18 * c.hr * u * u * (3 - 2 * u);
-  const spin = c.spin ?? 1;
-  return { x: p.x + -(dy / dist) * spin * push, y: p.y + (dx / dist) * spin * push };
+  return 0.5 * (lo + hi);
 }
 
 function randRange(min: number, max: number) {
   return min + Math.random() * (max - min);
-}
-
-function spawnComet(
-  w: number,
-  h: number,
-  now: number,
-  hole: { x: number; y: number; r: number }
-): Comet {
-  const x = w * randRange(-0.12, 0.02);
-  const y = h * randRange(0.1, 0.78);
-  const ex = w * randRange(0.96, 1.14);
-  const ey = Math.min(0.9 * h, Math.max(0.06 * h, y + h * randRange(-0.07, 0.07)));
-  const cyOff = h * randRange(-0.04, 0.04);
-  const comet: Comet = {
-    duration: randRange(2400, 3800),
-    x,
-    y,
-    cx: (x + ex) * 0.5,
-    cy: (y + ey) * 0.5 + cyOff,
-    ex,
-    ey,
-    clock: 0,
-    lastNow: now,
-  };
-  if (hole.r > 8) {
-    const mul = randRange(1, 1.08);
-    comet.hx = hole.x * w;
-    comet.hy = hole.y * h;
-    comet.hr = Math.max(36, hole.r * mul);
-    comet.hrMul = mul;
-    comet.spin = Math.random() < 0.5 ? 1 : -1;
-    if (Math.random() < 0.45) comet.cy += (comet.hy - comet.cy) * 0.2;
-    comet.absorbT = computeAbsorbT(comet);
-  }
-  return comet;
 }
 
 // ---------------------------------------------------------------------------
@@ -844,6 +804,8 @@ export function BlackHoleHeroVisual() {
   const featherWobbleRef = useRef<SVGFEDisplacementMapElement>(null);
   const featherGrainRef = useRef<SVGFEDisplacementMapElement>(null);
   const grabRef = useRef<HTMLDivElement>(null);
+  /** Hole centre and visible radius in CSS px, relative to the GL canvas. */
+  const holeScreenRef = useRef<{ x: number; y: number; r: number } | null>(null);
 
   const [reducedMotion, setReducedMotion] = useState(false);
   const [paletteIdx, setPaletteIdx] = useState(0);
@@ -1339,6 +1301,17 @@ export function BlackHoleHeroVisual() {
       const centerY = (-projCenter.y * 0.5 + 0.5) * cssH;
       const edgeX = (projEdge.x * 0.5 + 0.5) * cssW;
       const grabR = 1.2 * Math.max(36, Math.abs(edgeX - centerX)) + (mobile ? 18 : 24);
+      holeScreenRef.current = {
+        x: centerX,
+        y: centerY,
+        r:
+          visibleHoleRadius(
+            Math.abs(edgeX - centerX) / Math.max(1, cssH),
+            currentLensing,
+            activeLensRadius,
+            lensScale
+          ) * cssH,
+      };
       if (grabRef.current) {
         grabRef.current.style.width = `${grabR * 2}px`;
         grabRef.current.style.height = `${grabR * 2}px`;
@@ -1660,7 +1633,7 @@ export function BlackHoleHeroVisual() {
     };
   }, [reducedMotion]);
 
-  // Comet / shooting-star Canvas 2D loop
+  // Comets: simulated under the hole's gravity on a Canvas 2D layer
   useEffect(() => {
     const cometCanvas = cometCanvasRef.current;
     if (!cometCanvas) return;
@@ -1673,9 +1646,11 @@ export function BlackHoleHeroVisual() {
     let dpr = 1;
     let rafId = 0;
     let timerId = 0;
+    let lastNow = 0;
     let disposed = false;
-    const activeComets: Comet[] = [];
     let spawnCount = 0;
+    const comets: Comet[] = [];
+    const glints: Glint[] = [];
 
     const resize = () => {
       dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -1688,98 +1663,199 @@ export function BlackHoleHeroVisual() {
     const ro = new ResizeObserver(resize);
     ro.observe(cometCanvas);
 
-    const getHoleInfo = () => {
-      const grab = grabRef.current;
-      const rect = cometCanvas.getBoundingClientRect();
-      if (!grab || rect.width < 1 || rect.height < 1) {
-        return { x: 0.5, y: 0.5, r: 0.23 * Math.min(cw, ch) };
+    // The GL canvas sits 2px inside this one.
+    const getHole = () => {
+      const h = holeScreenRef.current;
+      return h && h.r > 4 ? { x: h.x + 2, y: h.y + 2, r: h.r } : null;
+    };
+    const baseSpeed = () => Math.min(320, Math.max(130, cw * 0.36));
+
+    const spawn = () => {
+      const hole = getHole();
+      if (!hole) return;
+      // Aim to pass the hole at a chosen distance. The first comet is a
+      // near miss that slingshots, the second gets captured; after that it's
+      // a mix of both.
+      const fromLeft = Math.random() < 0.6;
+      const tilt = randRange(-0.5, 0.5);
+      const dirX = (fromLeft ? 1 : -1) * Math.cos(tilt);
+      const dirY = Math.sin(tilt);
+      const missR = spawnCount === 0 ? 1.95 : spawnCount === 1 ? 0.9 : randRange(0.6, 3.8);
+      const miss = (Math.random() < 0.5 ? -1 : 1) * missR * hole.r;
+      let x = hole.x - dirY * miss;
+      let y = hole.y + dirX * miss;
+      for (let i = 0; i < 400; i++) {
+        if (x < -24 || x > cw + 24 || y < -24 || y > ch + 24) break;
+        x -= dirX * 6;
+        y -= dirY * 6;
       }
-      const gr = grab.getBoundingClientRect();
-      return {
-        x: (gr.left + gr.width * 0.5 - rect.left) / rect.width,
-        y: (gr.top + gr.height * 0.5 - rect.top) / rect.height,
-        r: gr.width * 0.5 * 0.95,
-      };
+      const speed = baseSpeed() * randRange(0.9, 1.1);
+      comets.push({ x, y, vx: dirX * speed, vy: dirY * speed, age: 0, trail: [] });
+      spawnCount++;
     };
 
     const scheduleNext = (delay?: number) => {
       if (disposed) return;
-      const ms =
-        delay ??
-        (spawnCount === 0
-          ? 3500
-          : Math.min(18000, 5000 + spawnCount * 2200) * randRange(0.9, 1.12));
+      const ms = delay ?? randRange(3200, 6500);
       timerId = window.setTimeout(() => {
-        if (!document.hidden && cw > 10 && ch > 10) {
-          activeComets.push(spawnComet(cw, ch, performance.now(), getHoleInfo()));
-          spawnCount++;
-          if (!rafId) rafId = requestAnimationFrame(draw);
-        } else {
-          scheduleNext();
+        const r = cometCanvas.getBoundingClientRect();
+        const visible = r.bottom > 0 && r.top < window.innerHeight;
+        if (!document.hidden && visible && cw > 10 && ch > 10 && comets.length < 3) spawn();
+        if (!rafId && comets.length) {
+          lastNow = performance.now();
+          rafId = requestAnimationFrame(draw);
         }
+        scheduleNext();
       }, ms);
+    };
+
+    /** Free flight: Newtonian pull towards the hole, until it's captured. */
+    const fly = (c: Comet, dt: number, hole: { x: number; y: number; r: number }) => {
+      const R = hole.r;
+      const v0 = baseSpeed();
+      const gm = COMET_GRAVITY * R * v0 * v0;
+      const soft2 = 0.0225 * R * R;
+      const steps = Math.max(1, Math.ceil(dt * 240));
+      const h = dt / steps;
+      for (let i = 0; i < steps; i++) {
+        const dx = hole.x - c.x;
+        const dy = hole.y - c.y;
+        const r2 = dx * dx + dy * dy;
+        if (r2 < COMET_CAPTURE_ZONE * COMET_CAPTURE_ZONE * R * R) {
+          // Closest approach of the current (softening-free) orbit.
+          const r0 = Math.sqrt(r2);
+          const cross = -dx * c.vy + dy * c.vx;
+          const l = Math.abs(cross);
+          const energy = 0.5 * (c.vx * c.vx + c.vy * c.vy) - gm / r0;
+          const ecc = Math.sqrt(Math.max(0, 1 + (2 * energy * l * l) / (gm * gm)));
+          const periapsis = (l * l) / (gm * (1 + ecc));
+          const vr = -(dx * c.vx + dy * c.vy) / r0;
+          if (periapsis < COMET_CAPTURE_PERIAPSIS * R && vr < 0) {
+            const duration = randRange(1.2, 1.7);
+            c.fall = {
+              r0,
+              angle: Math.atan2(-dy, -dx),
+              spin: cross >= 0 ? 1 : -1,
+              l,
+              power: Math.min(6, Math.max(1.2, (-vr * duration) / Math.max(1, r0 - R))),
+              t: 0,
+              duration,
+            };
+            return;
+          }
+        }
+        const pull = gm / Math.pow(r2 + soft2, 1.5);
+        c.vx += dx * pull * h;
+        c.vy += dy * pull * h;
+        c.x += c.vx * h;
+        c.y += c.vy * h;
+      }
+    };
+
+    /** Captured: spiral in, faster and tighter, until it crosses the horizon. */
+    const fall = (c: Comet, dt: number, hole: { x: number; y: number; r: number }) => {
+      const f = c.fall!;
+      f.t += dt;
+      const u = Math.min(1, f.t / f.duration);
+      const r = hole.r + (f.r0 - hole.r) * Math.pow(1 - u, f.power);
+      // Conserved angular momentum spins it up as it closes in; the extra
+      // term winds it faster near the end.
+      const omega = Math.min(14, (f.l / (r * r)) * (1 + 1.5 * u * u) + 0.8 * u);
+      f.angle += f.spin * omega * dt;
+      c.x = hole.x + Math.cos(f.angle) * r;
+      c.y = hole.y + Math.sin(f.angle) * r;
+      return u;
     };
 
     const draw = (now: number) => {
       rafId = 0;
       if (disposed) return;
+      const dt = Math.min(1 / 30, Math.max(0, (now - lastNow) / 1000));
+      lastNow = now;
+      const hole = getHole();
+
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cw, ch);
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      for (let i = activeComets.length - 1; i >= 0; i--) {
-        const c = activeComets[i];
-        const stepMs = Math.min(48, Math.max(0, now - c.lastNow));
-        c.lastNow = now;
-        c.clock += stepMs / c.duration;
+      for (let i = comets.length - 1; i >= 0; i--) {
+        const c = comets[i];
+        c.age += dt;
+        let fallen = 0;
+        let swallowed = false;
+        if (c.fall && hole) {
+          fallen = fall(c, dt, hole);
+          if (fallen >= 1) {
+            swallowed = true;
+            glints.push({ x: c.x, y: c.y, age: 0 });
+          }
+        } else if (hole) {
+          fly(c, dt, hole);
+        } else {
+          c.x += c.vx * dt;
+          c.y += c.vy * dt;
+        }
+        if (!swallowed) c.trail.push({ x: c.x, y: c.y, t: c.age });
+        const tail = COMET_TAIL_SECONDS * (1 - 0.35 * fallen);
+        while (c.trail.length > 1 && c.age - c.trail[0].t > tail) c.trail.shift();
 
-        if (c.clock >= 1 || (c.absorbT != null && c.clock >= c.absorbT)) {
-          activeComets.splice(i, 1);
+        const leaving =
+          !c.fall &&
+          c.age > 0.5 &&
+          (c.x < -80 || c.x > cw + 80 || c.y < -80 || c.y > ch + 80) &&
+          (!hole || (c.x - hole.x) * c.vx + (c.y - hole.y) * c.vy > 0);
+        if (swallowed || leaving || c.age > 12) {
+          comets.splice(i, 1);
           continue;
         }
 
-        const headT = c.absorbT != null ? Math.min(c.clock, c.absorbT) : c.clock;
-        const tailT = Math.max(0, headT - 0.35);
-        const headP = deflectCometPoint(c, headT);
-        const tailP = deflectCometPoint(c, tailT);
-        const fadeOut =
-          c.absorbT != null
-            ? Math.max(0, Math.min(1, 1 - (c.absorbT - c.clock) / 0.16))
-            : 0;
-        const alpha = Math.pow(Math.sin(Math.PI * c.clock), 0.65) * Math.pow(1 - fadeOut, 1.7);
-        if (alpha < 0.02) continue;
-
-        const grad = ctx.createLinearGradient(tailP.x, tailP.y, headP.x, headP.y);
+        // Fades in on arrival; reddens, dims and thins as it falls in.
+        const alpha = Math.min(1, c.age / 0.35) * (1 - 0.7 * fallen);
+        const g = Math.round(250 - 80 * fallen);
+        const b = Math.round(244 - 130 * fallen);
+        const first = c.trail[0];
+        const grad = ctx.createLinearGradient(first.x, first.y, c.x, c.y);
         grad.addColorStop(0, "rgba(214, 228, 255, 0)");
         grad.addColorStop(0.55, `rgba(228, 238, 255, ${0.42 * alpha})`);
-        grad.addColorStop(1, `rgba(255, 250, 244, ${0.95 * alpha})`);
-
+        grad.addColorStop(1, `rgba(255, ${g}, ${b}, ${0.95 * alpha})`);
         ctx.beginPath();
-        const start = deflectCometPoint(c, tailT);
-        ctx.moveTo(start.x, start.y);
-        for (let s = 1; s <= 40; s++) {
-          const pt = deflectCometPoint(c, tailT + (s / 40) * (headT - tailT));
-          ctx.lineTo(pt.x, pt.y);
-        }
+        ctx.moveTo(first.x, first.y);
+        for (let k = 1; k < c.trail.length; k++) ctx.lineTo(c.trail[k].x, c.trail[k].y);
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.6 * (1 - 0.45 * fallen);
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(headP.x, headP.y, 1.35, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 250, 245, ${alpha})`;
+        ctx.arc(c.x, c.y, 1.35 * (1 - 0.4 * fallen), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, ${g}, ${b}, ${alpha})`;
         ctx.shadowBlur = 12 * alpha;
         ctx.shadowColor = "#fff5ee";
         ctx.fill();
         ctx.shadowBlur = 0;
       }
 
-      if (activeComets.length > 0) {
-        rafId = requestAnimationFrame(draw);
-      } else {
-        scheduleNext();
+      // A brief flash where a comet crosses the event horizon.
+      for (let i = glints.length - 1; i >= 0; i--) {
+        const gl = glints[i];
+        gl.age += dt;
+        const t = gl.age / 0.55;
+        if (t >= 1) {
+          glints.splice(i, 1);
+          continue;
+        }
+        const rad = 3 + 12 * t;
+        const rg = ctx.createRadialGradient(gl.x, gl.y, 0, gl.x, gl.y, rad);
+        rg.addColorStop(0, `rgba(255, 214, 170, ${0.8 * (1 - t)})`);
+        rg.addColorStop(1, "rgba(255, 214, 170, 0)");
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.arc(gl.x, gl.y, rad, 0, Math.PI * 2);
+        ctx.fill();
       }
+
+      if (comets.length || glints.length) rafId = requestAnimationFrame(draw);
+      else ctx.clearRect(0, 0, cw, ch);
     };
 
     scheduleNext(2800);
@@ -1843,7 +1919,7 @@ export function BlackHoleHeroVisual() {
           className="pointer-events-auto absolute z-[4] rounded-full cursor-grab touch-none"
         />
 
-        {/* Periodic gravitationally lensed shooting-star canvas */}
+        {/* Comets pulled in by the hole's gravity */}
         <canvas
           ref={cometCanvasRef}
           aria-hidden="true"
