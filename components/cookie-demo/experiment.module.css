@@ -1,10 +1,10 @@
 /* Scoped to the "I didn't set a cookie" section only. */
 
-.root :global(.cookie-reveal) {
-  animation: cookie-reveal 360ms ease-out both;
+.root :global(.fp-reveal) {
+  animation: fp-reveal 360ms ease-out both;
 }
 
-.root :global(.cookie-caret) {
+.root :global(.fp-caret) {
   display: inline-block;
   width: 0.5ch;
   height: 1em;
@@ -12,10 +12,10 @@
   vertical-align: -0.12em;
   background: currentColor;
   opacity: 0.7;
-  animation: cookie-blink 1s steps(1) infinite;
+  animation: fp-blink 1s steps(1) infinite;
 }
 
-@keyframes cookie-reveal {
+@keyframes fp-reveal {
   from {
     opacity: 0;
     transform: translateY(3px);
@@ -26,15 +26,15 @@
   }
 }
 
-@keyframes cookie-blink {
+@keyframes fp-blink {
   50% {
     opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .root :global(.cookie-reveal),
-  .root :global(.cookie-caret) {
+  .root :global(.fp-reveal),
+  .root :global(.fp-caret) {
     animation: none;
   }
 }

@@ -41,7 +41,7 @@ import { collectBrowserSignals, type BrowserSignals } from "@/lib/cookie-demo/si
 import { ClaimLine, plainLength } from "./claim-line";
 import { MemoryPanel, type MemoryState } from "./memory-panel";
 import { ActionButton, ActLabel } from "./ui";
-import styles from "./cookie.module.css";
+import styles from "./experiment.module.css";
 
 type Segment =
   | { key: string; kind: "line"; claim: Claim }
@@ -201,9 +201,9 @@ export function CookieExperience() {
           : "listening…";
 
   return (
-    <Panel id="no-cookie" className={styles.root} aria-labelledby="no-cookie-title">
+    <Panel id="know-you" className={styles.root} aria-labelledby="know-you-title">
       <PanelHeader className="pt-6 pb-2">
-        <PanelTitle id="no-cookie-title">What I know about you?</PanelTitle>
+        <PanelTitle id="know-you-title">What I know about you?</PanelTitle>
       </PanelHeader>
 
       <div className="px-4 pt-3 pb-5">
@@ -233,7 +233,7 @@ export function CookieExperience() {
               const el = e.currentTarget;
               stickToBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
             }}
-            className="h-[26rem] overflow-y-auto overscroll-contain px-4 py-4 sm:h-[30rem] sm:px-5"
+            className="relative h-[26rem] overflow-y-auto overscroll-contain px-4 py-4 sm:h-[30rem] sm:px-5"
             style={{ fontFamily: "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif" }}
           >
             {phase === "idle" ? (

@@ -79,13 +79,13 @@ export function ClaimLine({
   const done = chars === undefined || chars >= plainLength(claim.text);
 
   return (
-    <div className={cn("cookie-line", className)}>
+    <div className={cn("fp-line", className)}>
       <p className="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
         {/* Screen readers get the whole sentence once; the typed copy is visual only. */}
         <span className="sr-only">{plainText(claim.text)}</span>
         <span aria-hidden="true">
           <RichText text={claim.text} chars={chars} />
-          {!done && <span className="cookie-caret" />}
+          {!done && <span className="fp-caret" />}
         </span>
         {done && claim.how && (
           <>
@@ -111,7 +111,7 @@ export function ClaimLine({
       {done && claim.how && open && (
         <div
           id={drawerId}
-          className="cookie-reveal mt-2 mb-1 rounded-md border border-dashed border-border px-3 py-2.5 font-mono text-xs leading-relaxed"
+          className="fp-reveal mt-2 mb-1 rounded-md border border-dashed border-border px-3 py-2.5 font-mono text-xs leading-relaxed"
         >
           <dl className="grid gap-x-4 gap-y-1.5 sm:grid-cols-[7.5rem_1fr]">
             <dt className="text-muted-foreground/70">source</dt>

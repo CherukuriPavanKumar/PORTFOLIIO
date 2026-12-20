@@ -22,12 +22,12 @@ export function ActionButton({
 }
 
 export function Note({ children }: { children: ReactNode }) {
-  return <p className="cookie-reveal font-mono text-xs leading-relaxed text-muted-foreground">{children}</p>;
+  return <p className="fp-reveal font-mono text-xs leading-relaxed text-muted-foreground">{children}</p>;
 }
 
 export function ActLabel({ index, title }: { index: number; title: string }) {
   return (
-    <div className="cookie-reveal flex items-center gap-3 pt-5 pb-1 font-mono text-[11px] tracking-wider text-muted-foreground/80 uppercase">
+    <div className="fp-reveal flex items-center gap-3 pt-5 pb-1 font-mono text-[11px] tracking-wider text-muted-foreground/80 uppercase">
       <span>
         act {String(index).padStart(2, "0")} — {title}
       </span>

@@ -74,7 +74,7 @@ export function MemoryPanel({ state }: { state: MemoryState }) {
 
 
   return (
-    <div className="cookie-reveal space-y-3">
+    <div className="fp-reveal space-y-3">
       {storageClaims(state).map((c) => (
         <ClaimLine key={c.id} claim={c} />
       ))}
