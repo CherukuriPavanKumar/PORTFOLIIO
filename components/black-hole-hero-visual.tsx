@@ -1874,7 +1874,7 @@ export function BlackHoleHeroVisual() {
         data-shown="false"
         role="region"
         aria-label="Interactive singularity. Drag to move, click to change color."
-        className="relative mx-auto w-full select-none overflow-hidden bg-transparent transition-[opacity,transform] duration-[1100ms] ease-[cubic-bezier(0.215,0.61,0.355,1)] motion-reduce:opacity-100 motion-reduce:transition-none motion-reduce:transform-none aspect-[1.85/1] min-h-[180px] max-h-[224px] md:aspect-auto md:h-[224px] data-[shown=false]:scale-[1.035] data-[shown=false]:opacity-0 data-[shown=true]:scale-100 data-[shown=true]:opacity-100"
+        className="relative mx-auto w-full select-none overflow-hidden bg-transparent transition-[opacity,transform] duration-[1100ms] ease-[cubic-bezier(0.215,0.61,0.355,1)] motion-reduce:opacity-100 motion-reduce:transition-none motion-reduce:transform-none aspect-[1.85/1] min-h-[11.25rem] max-h-[14rem] md:aspect-auto md:h-[14rem] data-[shown=false]:scale-[1.035] data-[shown=false]:opacity-0 data-[shown=true]:scale-100 data-[shown=true]:opacity-100"
         style={{ touchAction: "pan-y" }}
       >
         {/* Ambient blurred glow layer behind the canvas */}

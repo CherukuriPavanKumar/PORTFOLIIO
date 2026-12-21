@@ -200,8 +200,7 @@ export function SiteHeader() {
                 <span className="absolute inset-0 flex items-center justify-center dark:hidden">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="18"
-                    height="18"
+                    className="size-[1.125rem]"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -217,8 +216,7 @@ export function SiteHeader() {
                 <span className="absolute inset-0 hidden items-center justify-center dark:flex">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="18"
-                    height="18"
+                    className="size-[1.125rem]"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"

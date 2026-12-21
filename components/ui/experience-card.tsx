@@ -162,11 +162,11 @@ const ExperienceCard = ({
           >
             <h3 className="text-base uppercase">{role}</h3>
             <div className="flex w-full justify-between items-center">
-              <p className="text-sm text-muted-foreground sm:w-[100px] sm:pr-0 pr-2 group-hover:text-foreground transition-colors">
+              <p className="text-sm text-muted-foreground sm:w-[6.25rem] sm:pr-0 pr-2 group-hover:text-foreground transition-colors">
                 {companyName}
               </p>
               <div className="grow border-b border-dashed border-border" />
-              <p className="text-sm text-muted-foreground text-right w-[170px] group-hover:text-foreground transition-colors">
+              <p className="text-sm text-muted-foreground text-right w-[10.625rem] group-hover:text-foreground transition-colors">
                 {startDate} - {endDate}
               </p>
             </div>

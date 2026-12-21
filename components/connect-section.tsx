@@ -125,7 +125,7 @@ export function ConnectSection({
                   alt="GitHub profile"
                   width={1288}
                   height={638}
-                  className="block h-auto max-w-[300px] rounded-sm"
+                  className="block h-auto max-w-[18.75rem] rounded-sm"
                 />
               }
             >
@@ -159,7 +159,7 @@ export function ConnectSection({
                   alt="LinkedIn profile"
                   width={792}
                   height={445}
-                  className="block h-auto max-w-[300px] rounded-sm"
+                  className="block h-auto max-w-[18.75rem] rounded-sm"
                 />
               }
             >

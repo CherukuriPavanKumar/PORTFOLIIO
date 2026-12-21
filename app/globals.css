@@ -123,6 +123,11 @@
   html {
     scroll-behavior: smooth;
     color-scheme: light;
+    /* Scale the whole layout proportionally on wide screens. Everything is
+       rem-based, so growing the root font-size past 1536px keeps the page
+       the same proportions as on a laptop instead of a thin centered column.
+       16px up to 1536px wide, then linear (1920 → 20px, 2560 → ~26.7px). */
+    font-size: clamp(16px, calc(100vw / 96), 32px);
   }
 
   html.dark {
