@@ -41,7 +41,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "agent-kavach",
     title: "Agent Kavach",
     description:
-      "A privacy-focused browser agent designed to safeguard sensitive information during automated workflows. It introduces privacy checks and safeguards that help detect and prevent sensitive-data exposure while agents interact with the browser.",
+      "Built a Chrome extension and MCP server that let AI agents complete browser tasks without receiving saved passwords. In a benchmark I wrote, 8 secrets reached the agent, against 30 with Playwright MCP, and the agent was sent 67% less text. Tested automatically on Linux, Windows and macOS.",
     image: "/projects/agent-kavach.png",
     tags: ["AI Agents", "Privacy", "Browser Automation", "Chrome Extension"],
     githubUrl: "https://github.com/CherukuriPavanKumar/Agent-Kavach",
