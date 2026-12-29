@@ -44,7 +44,7 @@ export const PROJECTS: ProjectItem[] = [
       "A privacy-focused browser agent designed to safeguard sensitive information during automated workflows. It introduces privacy checks and safeguards that help detect and prevent sensitive-data exposure while agents interact with the browser.",
     image: "/projects/agent-kavach.png",
     tags: ["AI Agents", "Privacy", "Browser Automation", "Chrome Extension"],
-    githubUrl: "",
+    githubUrl: "https://github.com/CherukuriPavanKumar/Agent-Kavach",
   },
   {
     id: "agent-astra",
