@@ -45,6 +45,7 @@ export const PROJECTS: ProjectItem[] = [
       "Built a Chrome extension and MCP server that let AI agents complete browser tasks without receiving saved passwords. In a benchmark I wrote, 8 secrets reached the agent, against 30 with Playwright MCP, and the agent was sent 67% less text. Tested automatically on Linux, Windows and macOS.",
     image: "/projects/agent-kavach.png",
     tags: ["AI Agents", "Privacy", "Browser Automation", "Chrome Extension"],
+    liveUrl: "https://agent-kavach.vercel.app/",
     githubUrl: "https://github.com/CherukuriPavanKumar/Agent-Kavach",
   },
   {
