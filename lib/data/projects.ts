@@ -16,6 +16,7 @@ export const PROJECTS: ProjectItem[] = [
       "A personal AI operating system that turns natural-language requests into planned, risk-assessed actions. It coordinates tools across WhatsApp, Gmail, Google Calendar and browser automation, with persistent memory and human approval for sensitive operations.",
     image: "/projects/agent-vortex.png",
     tags: ["Python", "LangGraph", "LiteLLM", "MCP", "PostgreSQL"],
+    liveUrl: "https://agent-vortex-sigma.vercel.app/",
     githubUrl: "https://github.com/CherukuriPavanKumar/Agent-Vortex",
   },
   {
